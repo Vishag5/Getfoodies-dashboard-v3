@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GetFoodies — Menu</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;margin-top:1rem}
+.menu-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1rem;transition:border-color .15s}
+.menu-card:hover{border-color:var(--text3)}
+.menu-card.sold-out{opacity:.5}
+.menu-card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.6rem}
+.menu-item-name{font-weight:700;font-size:.95rem}
+.menu-item-price{font-weight:700;color:var(--neon);font-size:1rem}
+.menu-item-cat{font-size:.75rem;color:var(--text3);margin-bottom:.5rem}
+.menu-item-desc{font-size:.78rem;color:var(--text2);line-height:1.4;margin-bottom:.75rem}
+.menu-card-actions{display:flex;justify-content:space-between;align-items:center}
+.toggle-row{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--text2)}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar">
+      <div class="store-pill">📍 Mario's Pizzeria <span class="dot">▼</span></div>
+      <div class="topbar-right">
+        <span class="badge badge-green">POS Synced · 2m ago</span>
+        <button class="notif-btn">🔔<span class="badge">3</span></button>
+        <div class="avatar">MP</div>
+      </div>
+    </header>
+    <div class="page-body">
+      <div class="flex-between mb-2">
+        <h1 class="page-title">Menu Management</h1>
+        <div class="flex-gap">
+          <button class="btn btn-secondary btn-sm" onclick="syncPOS()">🔄 Sync POS</button>
+          <button class="btn btn-primary" onclick="openModal('add-item-modal')">+ Add Item</button>
+        </div>
+      </div>
+
+      <!-- Charts -->
+      <div class="grid-2 mb-2">
+        <div class="card">
+          <div class="card-title">Top 5 Best-Selling Items (30 Days)</div>
+          <div class="chart-box-tall"><canvas id="topSellersChart"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Revenue by Category (30 Days)</div>
+          <div class="chart-legend" style="margin-top:.5rem">
+            <div class="legend-item"><div class="legend-dot" style="background:#A8F140"></div>Mains (64%)</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#64b5f6"></div>Starters (16%)</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#ffb74d"></div>Drinks (11%)</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#a78bfa"></div>Desserts (6%)</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#6b6b80"></div>Sides (3%)</div>
+          </div>
+          <div style="max-width:220px;margin:auto"><div class="chart-box-tall"><canvas id="catRevenueChart"></canvas></div></div>
+        </div>
+      </div>
+
+      <div class="sub-nav">
+        <button class="sub-tab active" onclick="showSub('items',this)">🍕 Items</button>
+        <button class="sub-tab" onclick="showSub('categories',this)">📂 Categories</button>
+      </div>
+
+      <!-- ===== ITEMS ===== -->
+      <div id="sub-items">
+        <div class="flex-between mb-1">
+          <div class="flex-gap flex-wrap">
+            <input type="text" class="search-input" placeholder="🔍 Search items..." onkeyup="filterItems(this.value)">
+            <select class="date-pill" id="cat-filter" onchange="filterItems(document.querySelector('.search-input').value)">
+              <option value="">All Categories</option>
+              <option value="Starters">Starters</option>
+              <option value="Mains">Mains</option>
+              <option value="Sides">Sides</option>
+              <option value="Desserts">Desserts</option>
+              <option value="Drinks">Drinks</option>
+            </select>
+          </div>
+          <div class="flex-gap">
+            <span class="muted" style="font-size:.82rem">24 items · <span class="text-danger">2 sold out</span></span>
+          </div>
+        </div>
+
+        <div class="menu-grid" id="menu-grid">
+          <!-- Items injected by JS -->
+        </div>
+      </div>
+
+      <!-- ===== CATEGORIES ===== -->
+      <div id="sub-categories" style="display:none">
+        <div class="flex-between mb-2">
+          <p class="muted" style="font-size:.88rem">Drag to reorder categories on the app. Changes sync immediately.</p>
+          <button class="btn btn-primary" onclick="openModal('add-cat-modal')">+ Add Category</button>
+        </div>
+        <div id="cat-list">
+          <div class="int-card" draggable="true"><div class="int-left"><span style="font-size:1.3rem;cursor:grab">⠿</span><div><div class="int-name">🥗 Starters</div><div class="int-desc">6 items · All available</div></div></div><div class="flex-gap"><button class="btn-icon">✏️</button><button class="btn-icon">🗑️</button></div></div>
+          <div class="int-card" draggable="true"><div class="int-left"><span style="font-size:1.3rem;cursor:grab">⠿</span><div><div class="int-name">🍕 Mains</div><div class="int-desc">10 items · 2 sold out</div></div></div><div class="flex-gap"><button class="btn-icon">✏️</button><button class="btn-icon">🗑️</button></div></div>
+          <div class="int-card" draggable="true"><div class="int-left"><span style="font-size:1.3rem;cursor:grab">⠿</span><div><div class="int-name">🍟 Sides</div><div class="int-desc">4 items · All available</div></div></div><div class="flex-gap"><button class="btn-icon">✏️</button><button class="btn-icon">🗑️</button></div></div>
+          <div class="int-card" draggable="true"><div class="int-left"><span style="font-size:1.3rem;cursor:grab">⠿</span><div><div class="int-name">🍰 Desserts</div><div class="int-desc">3 items · All available</div></div></div><div class="flex-gap"><button class="btn-icon">✏️</button><button class="btn-icon">🗑️</button></div></div>
+          <div class="int-card" draggable="true"><div class="int-left"><span style="font-size:1.3rem;cursor:grab">⠿</span><div><div class="int-name">🥤 Drinks</div><div class="int-desc">5 items · All available</div></div></div><div class="flex-gap"><button class="btn-icon">✏️</button><button class="btn-icon">🗑️</button></div></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Add Item Modal -->
+<div class="modal-overlay" id="add-item-modal">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">🍕 Add Menu Item</div><button class="modal-close" onclick="closeModal('add-item-modal')">✕</button></div>
+    <div class="form-group"><label class="form-label">Item Name</label><input class="form-input" id="new-item-name" placeholder="e.g. Spicy Arrabbiata Pizza"></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Category</label><select class="form-select" id="new-item-cat"><option>Starters</option><option>Mains</option><option>Sides</option><option>Desserts</option><option>Drinks</option></select></div>
+      <div class="form-group"><label class="form-label">Price (€)</label><input type="number" class="form-input" id="new-item-price" placeholder="0.00" step="0.50"></div>
+    </div>
+    <div class="form-group"><label class="form-label">Description</label><textarea class="form-input" id="new-item-desc" rows="2" placeholder="Brief description for the app menu..."></textarea></div>
+    <div class="form-group"><label class="form-label">Mark as</label>
+      <div class="flex-gap">
+        <label><input type="checkbox" id="new-popular"> 🔥 Popular</label>
+        <label><input type="checkbox" id="new-vegan"> 🌱 Vegan</label>
+        <label><input type="checkbox" id="new-spicy"> 🌶️ Spicy</label>
+      </div>
+    </div>
+    <div class="flex-gap" style="justify-content:flex-end;margin-top:1rem">
+      <button class="btn btn-secondary" onclick="closeModal('add-item-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="addItem()">Add to Menu</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="add-cat-modal">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">📂 Add Category</div><button class="modal-close" onclick="closeModal('add-cat-modal')">✕</button></div>
+    <div class="form-group"><label class="form-label">Category Name</label><input class="form-input" placeholder="e.g. Specials"></div>
+    <div class="form-group"><label class="form-label">Icon (Emoji)</label><input class="form-input" placeholder="e.g. ⭐"></div>
+    <div class="flex-gap" style="justify-content:flex-end;margin-top:1rem">
+      <button class="btn btn-secondary" onclick="closeModal('add-cat-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="closeModal('add-cat-modal');alert('✅ Category added!')">Create</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="nav.js"></script>
+<script>
+initNav('menu');
+
+// Top Sellers
+new Chart(document.getElementById('topSellersChart'),{
+  type:'bar',
+  data:{labels:['Margherita','BBQ Chicken','Garlic Bread','Pepperoni Feast','Vegan Bowl'],
+    datasets:[{data:[248,194,186,142,98],backgroundColor:['rgba(168,241,64,.9)','rgba(168,241,64,.7)','rgba(168,241,64,.5)','rgba(168,241,64,.35)','rgba(168,241,64,.2)'],borderRadius:4,borderSkipped:false}]},
+  options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',scales:{
+    x:{grid:{color:'#2a2a3e'},ticks:{color:'#6b6b80',font:{size:10}},border:{display:false}},
+    y:{grid:{display:false},ticks:{color:'#a0a0b8',font:{size:11}}}
+  },plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.raw+' orders'}}}}
+});
+
+// Category Revenue Donut
+new Chart(document.getElementById('catRevenueChart'),{
+  type:'doughnut',
+  data:{labels:['Mains','Starters','Drinks','Desserts','Sides'],
+    datasets:[{data:[64,16,11,6,3],backgroundColor:['#A8F140','#64b5f6','#ffb74d','#a78bfa','#3a3a5c'],borderWidth:2,borderColor:'#12121a',hoverOffset:6}]},
+  options:{responsive:true,maintainAspectRatio:false,cutout:'60%',plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.label}: ${ctx.raw}%`}}}}
+});
+
+const menuItems=[
+  {id:1,name:'Garlic Bread',cat:'Starters',price:'€4.50',desc:'Crispy ciabatta with house garlic butter',tags:['🔥 Popular'],available:true},
+  {id:2,name:'Caesar Salad',cat:'Starters',price:'€8.90',desc:'Romaine, anchovies, parmesan, house dressing',tags:['🌱 Vegan option'],available:true},
+  {id:3,name:'Mozzarella Sticks',cat:'Starters',price:'€6.50',desc:'Golden fried, served with marinara',tags:[],available:true},
+  {id:4,name:'Spicy Salami Pizza',cat:'Mains',price:'€15.90',desc:'Nduja salami, fior di latte, chilli flakes',tags:['🔥 Popular','🌶️ Spicy'],available:true},
+  {id:5,name:'Classic Margherita',cat:'Mains',price:'€12.00',desc:'San Marzano tomato, fior di latte mozzarella',tags:['🔥 Popular','🌱 Vegan option'],available:true},
+  {id:6,name:'BBQ Chicken Pizza',cat:'Mains',price:'€14.50',desc:'Smoked chicken, red onion, BBQ base',tags:['🔥 Popular'],available:true},
+  {id:7,name:'Truffle Mushroom Pizza',cat:'Mains',price:'€16.90',desc:'Wild mushrooms, truffle oil, rocket',tags:[],available:false},
+  {id:8,name:'Vegan Bowl',cat:'Mains',price:'€13.50',desc:'Quinoa, roasted vegetables, tahini',tags:['🌱 Vegan'],available:true},
+  {id:9,name:'Four Cheese Pizza',cat:'Mains',price:'€15.00',desc:'Gorgonzola, mozzarella, cheddar, parmesan',tags:[],available:true},
+  {id:10,name:'Garlic Fries',cat:'Sides',price:'€4.00',desc:'Double-fried, garlic butter, herbs',tags:['🔥 Popular'],available:true},
+  {id:11,name:'Truffle Fries',cat:'Sides',price:'€5.50',desc:'Shoestring fries, truffle oil, parmesan',tags:[],available:false},
+  {id:12,name:'Side Salad',cat:'Sides',price:'€4.50',desc:'Mixed leaves, cherry tomato, house vinaigrette',tags:['🌱 Vegan'],available:true},
+  {id:13,name:'Tiramisu',cat:'Desserts',price:'€6.00',desc:'Classic Italian, ladyfingers, mascarpone',tags:['🔥 Popular'],available:true},
+  {id:14,name:'Chocolate Lava Cake',cat:'Desserts',price:'€7.00',desc:'Served warm with vanilla gelato',tags:[],available:true},
+  {id:15,name:'Panna Cotta',cat:'Desserts',price:'€5.50',desc:'Vanilla, berry compote',tags:['🌱 Vegan option'],available:true},
+  {id:16,name:'Sparkling Water',cat:'Drinks',price:'€2.50',desc:'San Pellegrino 500ml',tags:[],available:true},
+  {id:17,name:'House Wine (Glass)',cat:'Drinks',price:'€6.00',desc:'Red or White, house selection',tags:['🔥 Popular'],available:true},
+  {id:18,name:'Soft Drink',cat:'Drinks',price:'€2.80',desc:'Coke, Diet Coke, Sprite, Orange',tags:[],available:true},
+];
+
+function renderItems(items){
+  document.getElementById('menu-grid').innerHTML=items.map(it=>`
+    <div class="menu-card ${it.available?'':'sold-out'}" id="item-${it.id}">
+      <div class="menu-card-top">
+        <div><div class="menu-item-name">${it.name}</div><div class="menu-item-cat">${it.cat}</div></div>
+        <div class="menu-item-price">${it.price}</div>
+      </div>
+      <div class="menu-item-desc">${it.desc}</div>
+      ${it.tags.length?`<div class="flex-gap mb-1">${it.tags.map(t=>`<span class="badge badge-muted" style="font-size:.7rem">${t}</span>`).join('')}</div>`:''}
+      <div class="menu-card-actions">
+        <div class="toggle-row">
+          <label class="toggle" title="${it.available?'Available — click to 86':'Sold out — click to un-86'}">
+            <input type="checkbox" ${it.available?'checked':''} onchange="toggle86(${it.id},this.checked)">
+            <div class="toggle-track"></div><div class="toggle-thumb"></div>
+          </label>
+          <span>${it.available?'Available':'<span class="text-danger">86\'d</span>'}</span>
+        </div>
+        <div class="flex-gap"><button class="btn-icon" title="Edit">✏️</button><button class="btn-icon btn-danger" title="Delete" onclick="deleteItem(${it.id})">🗑️</button></div>
+      </div>
+    </div>`).join('');
+}
+renderItems(menuItems);
+
+function filterItems(q){
+  const cat=document.getElementById('cat-filter').value;
+  const filtered=menuItems.filter(i=>(i.name.toLowerCase().includes(q.toLowerCase())||i.desc.toLowerCase().includes(q.toLowerCase()))&&(!cat||i.cat===cat));
+  renderItems(filtered);
+}
+function toggle86(id,avail){
+  const it=menuItems.find(i=>i.id===id);
+  if(it){it.available=avail;renderItems(menuItems);}
+}
+function deleteItem(id){if(confirm('Delete this item from the menu?')){const idx=menuItems.findIndex(i=>i.id===id);if(idx>-1)menuItems.splice(idx,1);renderItems(menuItems);}}
+function addItem(){
+  const name=document.getElementById('new-item-name').value;
+  const cat=document.getElementById('new-item-cat').value;
+  const price='€'+parseFloat(document.getElementById('new-item-price').value||0).toFixed(2);
+  const desc=document.getElementById('new-item-desc').value||'';
+  if(!name){alert('Please enter an item name.');return;}
+  const tags=[];
+  if(document.getElementById('new-popular').checked)tags.push('🔥 Popular');
+  if(document.getElementById('new-vegan').checked)tags.push('🌱 Vegan');
+  if(document.getElementById('new-spicy').checked)tags.push('🌶️ Spicy');
+  menuItems.unshift({id:Date.now(),name,cat,price,desc,tags,available:true});
+  renderItems(menuItems);
+  closeModal('add-item-modal');
+}
+function syncPOS(){const btn=event.target;btn.textContent='🔄 Syncing...';btn.disabled=true;setTimeout(()=>{btn.textContent='✅ Synced';setTimeout(()=>{btn.textContent='🔄 Sync POS';btn.disabled=false;},2000);},1500);}
+function showSub(id,btn){['items','categories'].forEach(s=>document.getElementById('sub-'+s).style.display='none');document.getElementById('sub-'+id).style.display='block';document.querySelectorAll('.sub-nav .sub-tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+</script>
+</body>
+</html>

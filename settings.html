@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GetFoodies — Settings</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar">
+      <div class="store-pill">📍 Mario's Pizzeria <span class="dot">▼</span></div>
+      <div class="topbar-right"><button class="notif-btn">🔔<span class="badge">3</span></button><div class="avatar">MP</div></div>
+    </header>
+    <div class="page-body">
+      <h1 class="page-title">Settings</h1>
+
+      <div class="sub-nav">
+        <button class="sub-tab active" onclick="showSub('users',this)">👥 User Management</button>
+        <button class="sub-tab" onclick="showSub('general',this)">🏪 General</button>
+        <button class="sub-tab" onclick="showSub('deliverysettings',this)">🗺️ Delivery</button>
+        <button class="sub-tab" onclick="showSub('tax',this)">🧾 Tax &amp; Fees</button>
+        <button class="sub-tab" onclick="showSub('notifications',this)">🔔 Notifications</button>
+      </div>
+
+      <!-- USER MANAGEMENT -->
+      <div id="sub-users">
+        <div class="flex-between mb-2">
+          <p class="muted" style="font-size:.88rem">Control who can access which parts of the dashboard.</p>
+          <button class="btn btn-primary" onclick="openModal('add-user-modal')">+ Add Team Member</button>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Last Active</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+              <tr><td><strong>Mario Rossi</strong><div class="muted" style="font-size:.75rem">Owner</div></td><td class="muted">mario@mariospizzeria.ie</td><td><span class="badge badge-green">Full Admin</span></td><td>Now</td><td><span class="badge badge-green">Active</span></td><td><button class="btn-icon">✏️</button></td></tr>
+              <tr><td><strong>Lucia Rossi</strong></td><td class="muted">lucia@mariospizzeria.ie</td><td><span class="badge badge-blue">Manager</span></td><td>2h ago</td><td><span class="badge badge-green">Active</span></td><td><button class="btn-icon">✏️</button><button class="btn-icon">🗑️</button></td></tr>
+              <tr><td><strong>Paolo Conti</strong></td><td class="muted">paolo@mariospizzeria.ie</td><td><span class="badge badge-amber">Kitchen Staff</span></td><td>Yesterday</td><td><span class="badge badge-green">Active</span></td><td><button class="btn-icon">✏️</button><button class="btn-icon">🗑️</button></td></tr>
+              <tr><td><strong>Rosa Bianchi</strong></td><td class="muted">rosa@mariospizzeria.ie</td><td><span class="badge badge-amber">Kitchen Staff</span></td><td>3 days ago</td><td><span class="badge badge-muted">Inactive</span></td><td><button class="btn-icon">✏️</button><button class="btn-icon">🗑️</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card mt-2" style="border-color:rgba(168,241,64,.15)">
+          <div class="card-title">Role Permissions</div>
+          <table style="margin-top:.75rem">
+            <thead><tr><th>Permission</th><th>Full Admin</th><th>Manager</th><th>Kitchen Staff</th></tr></thead>
+            <tbody>
+              <tr><td>View Home & Analytics</td><td>✅</td><td>✅</td><td>❌</td></tr>
+              <tr><td>Manage Live Operations</td><td>✅</td><td>✅</td><td>✅</td></tr>
+              <tr><td>Edit Menu</td><td>✅</td><td>✅</td><td>86 only</td></tr>
+              <tr><td>View Customers (CRM)</td><td>✅</td><td>✅</td><td>❌</td></tr>
+              <tr><td>Create Campaigns</td><td>✅</td><td>✅</td><td>❌</td></tr>
+              <tr><td>Manage Settings</td><td>✅</td><td>❌</td><td>❌</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- GENERAL -->
+      <div id="sub-general" style="display:none">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">Restaurant Info</div>
+            <div class="form-group mt-2"><label class="form-label">Restaurant Name</label><input class="form-input" value="Mario's Pizzeria"></div>
+            <div class="form-group"><label class="form-label">Phone</label><input class="form-input" value="+353 1 234 5678"></div>
+            <div class="form-group"><label class="form-label">Email</label><input class="form-input" value="hello@mariospizzeria.ie"></div>
+            <div class="form-group"><label class="form-label">Address</label><input class="form-input" value="14 Grafton Street, Dublin 2"></div>
+            <button class="btn btn-primary" onclick="alert('✅ Settings saved!')">Save Changes</button>
+          </div>
+          <div class="card">
+            <div class="card-title">Opening Hours</div>
+            <div style="margin-top:.75rem">
+              <div class="driver-card"><div class="driver-info" style="flex:1"><div class="driver-name">Monday – Thursday</div></div><input class="form-input" value="12:00 – 22:00" style="width:160px"></div>
+              <div class="driver-card"><div class="driver-info" style="flex:1"><div class="driver-name">Friday – Saturday</div></div><input class="form-input" value="12:00 – 00:00" style="width:160px"></div>
+              <div class="driver-card"><div class="driver-info" style="flex:1"><div class="driver-name">Sunday</div></div><input class="form-input" value="13:00 – 21:00" style="width:160px"></div>
+            </div>
+            <div class="flex-between mt-2" style="font-size:.82rem;color:var(--text2)">Kitchen closes 30m before closing time</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DELIVERY SETTINGS -->
+      <div id="sub-deliverysettings" style="display:none">
+        <div class="grid-2 mb-2">
+          <div class="card">
+            <div class="card-title">Delivery Configuration</div>
+            <div class="form-group mt-2"><label class="form-label">Min Order for Delivery (€)</label><input type="number" class="form-input" value="15" placeholder="15.00"></div>
+            <div class="form-group"><label class="form-label">Est. Delivery Time (minutes)</label><input type="number" class="form-input" value="35" placeholder="35"></div>
+            <div class="form-group"><label class="form-label">Prep Time Estimate (minutes)</label><input type="number" class="form-input" value="20" placeholder="20"></div>
+            <button class="btn btn-primary" onclick="alert('✅ Delivery settings saved!')">Save</button>
+          </div>
+          <div class="card">
+            <div class="card-title">Delivery Zones &amp; Fees</div>
+            <div class="tbl-wrap mt-2">
+              <table>
+                <thead><tr><th>Zone</th><th>Coverage</th><th>Fee</th><th>Min Spend</th><th></th></tr></thead>
+                <tbody>
+                  <tr><td>Zone 1</td><td>D1, D2, D4</td><td class="text-neon">€2.00</td><td>€15</td><td><button class="btn-icon">✏️</button></td></tr>
+                  <tr><td>Zone 2</td><td>D6, D8, D12</td><td class="text-neon">€3.50</td><td>€20</td><td><button class="btn-icon">✏️</button></td></tr>
+                  <tr><td>Zone 3</td><td>D14, D16, D18</td><td class="text-neon">€4.50</td><td>€25</td><td><button class="btn-icon">✏️</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <button class="btn btn-secondary fullw mt-2" onclick="openModal('add-zone-modal')">+ Add Zone</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAX & FEES -->
+      <div id="sub-tax" style="display:none">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">Tax Configuration</div>
+            <div class="form-group mt-2"><label class="form-label">VAT Rate on Food (%)</label><input type="number" class="form-input" value="13.5" step="0.5"></div>
+            <div class="form-group"><label class="form-label">VAT Rate on Hot Beverages (%)</label><input type="number" class="form-input" value="23" step="0.5"></div>
+            <div class="form-group"><label class="form-label">Tax Display</label><select class="form-select"><option selected>Inclusive (shown in price)</option><option>Exclusive (added at checkout)</option></select></div>
+            <div class="form-group"><label class="form-label">Service Charge</label>
+              <div class="flex-gap"><input type="number" class="form-input" value="0" style="width:100px"> <span class="muted">% (0 = disabled)</span></div>
+            </div>
+            <button class="btn btn-primary" onclick="alert('✅ Tax settings saved!')">Save Tax Settings</button>
+          </div>
+          <div class="card">
+            <div class="card-title">Platform Subscription</div>
+            <div class="mt-2" style="background:rgba(168,241,64,.08);border:1px solid rgba(168,241,64,.2);border-radius:10px;padding:1rem">
+              <div style="font-size:1.2rem;font-weight:700">Growth Plan</div>
+              <div style="font-size:2rem;font-weight:800;color:var(--neon);margin:.35rem 0">€99<span style="font-size:1rem;font-weight:500;color:var(--text2)">/month</span></div>
+              <div class="muted" style="font-size:.82rem">Next billing date: 1 Apr 2026</div>
+            </div>
+            <div class="mt-2">
+              <div class="driver-card"><span>Unlimited Orders</span><span class="badge badge-green">Included</span></div>
+              <div class="driver-card"><span>Driver Management</span><span class="badge badge-green">Included</span></div>
+              <div class="driver-card"><span>CRM &amp; Loyalty</span><span class="badge badge-green">Included</span></div>
+              <div class="driver-card"><span>White-label App</span><span class="badge badge-green">Included</span></div>
+            </div>
+            <button class="btn btn-secondary fullw mt-2">View Billing History</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- NOTIFICATIONS -->
+      <div id="sub-notifications" style="display:none">
+        <div class="card">
+          <div class="card-title">Alert Preferences</div>
+          <p class="muted mb-2" style="font-size:.85rem">Choose how you're notified for each event type.</p>
+          <div id="notif-list"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="modal-overlay" id="add-user-modal">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">👥 Add Team Member</div><button class="modal-close" onclick="closeModal('add-user-modal')">✕</button></div>
+    <div class="form-row"><div class="form-group"><label class="form-label">First Name</label><input class="form-input" placeholder="First name"></div><div class="form-group"><label class="form-label">Last Name</label><input class="form-input" placeholder="Last name"></div></div>
+    <div class="form-group"><label class="form-label">Email</label><input class="form-input" placeholder="email@restaurant.ie"></div>
+    <div class="form-group"><label class="form-label">Role</label><select class="form-select"><option>Full Admin</option><option>Manager</option><option>Kitchen Staff</option></select></div>
+    <div class="flex-gap" style="justify-content:flex-end;margin-top:1rem"><button class="btn btn-secondary" onclick="closeModal('add-user-modal')">Cancel</button><button class="btn btn-primary" onclick="closeModal('add-user-modal');alert('✅ Invitation sent!')">Send Invite</button></div>
+  </div>
+</div>
+<div class="modal-overlay" id="add-zone-modal">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">🗺️ Add Delivery Zone</div><button class="modal-close" onclick="closeModal('add-zone-modal')">✕</button></div>
+    <div class="form-group"><label class="form-label">Zone Name</label><input class="form-input" placeholder="e.g. Zone 4"></div>
+    <div class="form-group"><label class="form-label">Postal Codes (comma separated)</label><input class="form-input" placeholder="e.g. D22, D24"></div>
+    <div class="form-row"><div class="form-group"><label class="form-label">Delivery Fee (€)</label><input class="form-input" type="number" placeholder="5.00"></div><div class="form-group"><label class="form-label">Min Spend (€)</label><input class="form-input" type="number" placeholder="30"></div></div>
+    <div class="flex-gap" style="justify-content:flex-end;margin-top:1rem"><button class="btn btn-secondary" onclick="closeModal('add-zone-modal')">Cancel</button><button class="btn btn-primary" onclick="closeModal('add-zone-modal');alert('✅ Zone added!')">Save Zone</button></div>
+  </div>
+</div>
+
+<script src="nav.js"></script>
+<script>
+initNav('settings');
+const notifs=[
+  {evt:'New order received',email:true,push:true,sms:false},
+  {evt:'Order > 15 min wait',email:false,push:true,sms:true},
+  {evt:'Driver offline during service',email:false,push:true,sms:true},
+  {evt:'Low stock item',email:false,push:true,sms:false},
+  {evt:'Campaign launched',email:true,push:false,sms:false},
+  {evt:'Daily revenue summary',email:true,push:false,sms:false},
+  {evt:'New customer registered',email:false,push:false,sms:false},
+];
+document.getElementById('notif-list').innerHTML=`<table style="width:100%"><thead><tr><th>Event</th><th style="text-align:center">📧 Email</th><th style="text-align:center">📱 Push</th><th style="text-align:center">💬 SMS</th></tr></thead><tbody>`+notifs.map(n=>`<tr><td>${n.evt}</td><td style="text-align:center"><input type="checkbox" ${n.email?'checked':''}></td><td style="text-align:center"><input type="checkbox" ${n.push?'checked':''}></td><td style="text-align:center"><input type="checkbox" ${n.sms?'checked':''}></td></tr>`).join('')+'</tbody></table>';
+
+function showSub(id,btn){['users','general','deliverysettings','tax','notifications'].forEach(s=>{const el=document.getElementById('sub-'+s);if(el)el.style.display='none';});document.getElementById('sub-'+id).style.display='block';document.querySelectorAll('.sub-nav .sub-tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+</script>
+</body>
+</html>

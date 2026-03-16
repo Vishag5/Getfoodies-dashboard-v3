@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GetFoodies — Integrations</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar">
+      <div class="store-pill">📍 Mario's Pizzeria <span class="dot">▼</span></div>
+      <div class="topbar-right"><button class="notif-btn">🔔<span class="badge">3</span></button><div class="avatar">MP</div></div>
+    </header>
+    <div class="page-body">
+      <div class="flex-between mb-2">
+        <h1 class="page-title">Integrations</h1>
+        <span class="muted" style="font-size:.82rem">3 of 9 connected</span>
+      </div>
+
+      <div class="sub-nav">
+        <button class="sub-tab active" onclick="showSub('payment',this)">💳 Payment</button>
+        <button class="sub-tab" onclick="showSub('pos',this)">🖨️ POS</button>
+        <button class="sub-tab" onclick="showSub('delivery',this)">🚚 Delivery</button>
+        <button class="sub-tab" onclick="showSub('marketing-tools',this)">📈 Analytics & Marketing</button>
+      </div>
+
+      <!-- PAYMENT -->
+      <div id="sub-payment">
+        <div class="int-card">
+          <div class="int-left">
+            <div class="int-logo">💰</div>
+            <div><div class="int-name">Stripe</div><div class="int-desc">Card & contactless payments · 1.5% + €0.25 per transaction</div></div>
+          </div>
+          <div class="flex-gap">
+            <span class="badge badge-green">● Connected</span>
+            <button class="btn btn-secondary btn-sm">Configure</button>
+            <button class="btn btn-danger btn-sm">Disconnect</button>
+          </div>
+        </div>
+        <div class="card mt-2" style="background:rgba(168,241,64,.04);border-color:rgba(168,241,64,.15)">
+          <div class="card-title">Stripe Account Summary</div>
+          <div class="grid-3 mt-2">
+            <div><div class="muted" style="font-size:.78rem">Balance (Available)</div><div style="font-weight:700;font-size:1.2rem" class="text-neon">€2,140.80</div></div>
+            <div><div class="muted" style="font-size:.78rem">Pending Payouts</div><div style="font-weight:700;font-size:1.2rem">€4,820.00</div></div>
+            <div><div class="muted" style="font-size:.78rem">Next Payout</div><div style="font-weight:700;font-size:1.2rem">17 Mar 2026</div></div>
+          </div>
+        </div>
+        <div class="int-card mt-2">
+          <div class="int-left">
+            <div class="int-logo" style="background:rgba(100,181,246,.1)">🏦</div>
+            <div><div class="int-name">Mollie</div><div class="int-desc">iDEAL, Bancontact & PayPal support</div></div>
+          </div>
+          <div class="flex-gap">
+            <span class="badge badge-muted">Not Connected</span>
+            <button class="btn btn-primary btn-sm">Connect</button>
+          </div>
+        </div>
+        <div class="int-card">
+          <div class="int-left">
+            <div class="int-logo" style="background:rgba(168,241,64,.1)">💵</div>
+            <div><div class="int-name">Cash on Delivery</div><div class="int-desc">Accept cash payments for delivery orders</div></div>
+          </div>
+          <div class="flex-gap">
+            <label class="toggle"><input type="checkbox" checked><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+            <span class="muted" style="font-size:.82rem">Enabled</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- POS -->
+      <div id="sub-pos" style="display:none">
+        <div class="int-card">
+          <div class="int-left">
+            <div class="int-logo">🖨️</div>
+            <div><div class="int-name">ZoneSoft POS</div><div class="int-desc">Two-way menu sync, order push, sales reconciliation</div></div>
+          </div>
+          <div class="flex-gap">
+            <span class="badge badge-green">● Connected</span>
+            <button class="btn btn-secondary btn-sm">Settings</button>
+          </div>
+        </div>
+        <div class="card mt-2" style="background:rgba(168,241,64,.04);border-color:rgba(168,241,64,.15)">
+          <div class="card-title">Sync Status</div>
+          <div style="margin-top:.75rem">
+            <div class="driver-card"><div class="driver-info"><div style="font-size:1.1rem">📋</div><div><div class="driver-name">Menu Sync</div><div class="driver-status delivering">● Last sync: 2 minutes ago · 24 items synced</div></div></div><button class="btn btn-secondary btn-sm">Force Sync</button></div>
+            <div class="driver-card"><div class="driver-info"><div style="font-size:1.1rem">🧾</div><div><div class="driver-name">Order Routing</div><div class="driver-status delivering">● Active · Orders printing to POS on Accept</div></div></div><label class="toggle"><input type="checkbox" checked><div class="toggle-track"></div><div class="toggle-thumb"></div></label></div>
+            <div class="driver-card"><div class="driver-info"><div style="font-size:1.1rem">💹</div><div><div class="driver-name">Sales Reconciliation</div><div class="driver-status delivering">● Daily reconciliation at 23:59</div></div></div><button class="btn btn-secondary btn-sm">View Report</button></div>
+          </div>
+        </div>
+        <div class="int-card mt-2">
+          <div class="int-left"><div class="int-logo">🍽️</div><div><div class="int-name">Toast POS</div><div class="int-desc">US-based POS integration</div></div></div>
+          <div class="flex-gap"><span class="badge badge-muted">Not Connected</span><button class="btn btn-primary btn-sm">Connect</button></div>
+        </div>
+        <div class="int-card">
+          <div class="int-left"><div class="int-logo">📟</div><div><div class="int-name">Square POS</div><div class="int-desc">Card reader + POS sync</div></div></div>
+          <div class="flex-gap"><span class="badge badge-muted">Not Connected</span><button class="btn btn-primary btn-sm">Connect</button></div>
+        </div>
+      </div>
+
+      <!-- DELIVERY -->
+      <div id="sub-delivery" style="display:none">
+        <div class="int-card">
+          <div class="int-left"><div class="int-logo">🚗</div><div><div class="int-name">Stuart Delivery</div><div class="int-desc">On-demand courier dispatch when own drivers unavailable</div></div></div>
+          <div class="flex-gap"><span class="badge badge-green">● Connected</span><button class="btn btn-secondary btn-sm">Configure</button></div>
+        </div>
+        <div class="int-card">
+          <div class="int-left"><div class="int-logo">🛵</div><div><div class="int-name">Uber Direct (Uber Eats API)</div><div class="int-desc">Last-mile delivery via Uber driver fleet</div></div></div>
+          <div class="flex-gap"><span class="badge badge-muted">Not Connected</span><button class="btn btn-primary btn-sm">Connect</button></div>
+        </div>
+        <div class="int-card">
+          <div class="int-left"><div class="int-logo">📍</div><div><div class="int-name">DoorDash Drive</div><div class="int-desc">On-demand DoorDash couriers for your direct orders</div></div></div>
+          <div class="flex-gap"><span class="badge badge-muted">Not Connected</span><button class="btn btn-primary btn-sm">Connect</button></div>
+        </div>
+      </div>
+
+      <!-- ANALYTICS & MARKETING TOOLS -->
+      <div id="sub-marketing-tools" style="display:none">
+        <div class="int-card">
+          <div class="int-left"><div class="int-logo">📊</div><div><div class="int-name">Mixpanel</div><div class="int-desc">Product analytics — order funnel, app events, retention cohorts</div></div></div>
+          <div class="flex-gap"><span class="badge badge-green">● Connected</span><button class="btn btn-secondary btn-sm">View Dashboard</button></div>
+        </div>
+        <div class="int-card">
+          <div class="int-left"><div class="int-logo">📬</div><div><div class="int-name">Twilio (SMS)</div><div class="int-desc">Programmatic SMS for win-back and order updates</div></div></div>
+          <div class="flex-gap"><span class="badge badge-muted">Not Connected</span><button class="btn btn-primary btn-sm">Connect</button></div>
+        </div>
+        <div class="int-card">
+          <div class="int-left"><div class="int-logo">✉️</div><div><div class="int-name">SendGrid (Email)</div><div class="int-desc">Transactional and marketing emails</div></div></div>
+          <div class="flex-gap"><span class="badge badge-muted">Not Connected</span><button class="btn btn-primary btn-sm">Connect</button></div>
+        </div>
+        <div class="int-card">
+          <div class="int-left"><div class="int-logo">📈</div><div><div class="int-name">Google Analytics 4</div><div class="int-desc">Web app traffic and conversion tracking</div></div></div>
+          <div class="flex-gap"><span class="badge badge-muted">Not Connected</span><button class="btn btn-primary btn-sm">Connect</button></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="nav.js"></script>
+<script>
+initNav('integrations');
+function showSub(id,btn){['payment','pos','delivery','marketing-tools'].forEach(s=>document.getElementById('sub-'+s).style.display='none');document.getElementById('sub-'+id).style.display='block';document.querySelectorAll('.sub-nav .sub-tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+</script>
+</body>
+</html>

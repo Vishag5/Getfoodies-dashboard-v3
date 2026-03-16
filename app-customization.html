@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GetFoodies — App Customization</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.banner-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;margin-top:1rem}
+.banner-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.banner-img{height:140px;display:flex;align-items:center;justify-content:center;font-size:2.5rem;background:linear-gradient(135deg,var(--lime),#004c38)}
+.banner-body{padding:.9rem}
+.upload-zone{border:2px dashed var(--border);border-radius:var(--r);padding:2.5rem;text-align:center;cursor:pointer;transition:border-color .2s;margin-top:1rem}
+.upload-zone:hover{border-color:var(--neon);background:rgba(168,241,64,.04)}
+.color-swatch{width:36px;height:36px;border-radius:8px;border:2px solid var(--border);cursor:pointer;display:inline-block}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar">
+      <div class="store-pill">📍 Mario's Pizzeria <span class="dot">▼</span></div>
+      <div class="topbar-right"><button class="notif-btn">🔔<span class="badge">3</span></button><div class="avatar">MP</div></div>
+    </header>
+    <div class="page-body">
+      <div class="flex-between mb-2">
+        <h1 class="page-title">App Customization</h1>
+        <button class="btn btn-primary" onclick="alert('✅ Changes published to customer app!')">🚀 Publish Changes</button>
+      </div>
+
+      <div class="sub-nav">
+        <button class="sub-tab active" onclick="showSub('banners',this)">🖼️ Banners</button>
+        <button class="sub-tab" onclick="showSub('posts',this)">📝 Posts</button>
+        <button class="sub-tab" onclick="showSub('branding',this)">🎨 Branding</button>
+        <button class="sub-tab" onclick="showSub('toggles',this)">🔧 Feature Toggles</button>
+      </div>
+
+      <!-- BANNERS -->
+      <div id="sub-banners">
+        <div class="flex-between">
+          <p class="muted" style="font-size:.88rem">Hero banners shown on your customer app home screen. Max 5 active.</p>
+          <button class="btn btn-primary btn-sm" onclick="openModal('upload-banner-modal')">+ Upload Banner</button>
+        </div>
+        <div class="banner-grid">
+          <div class="banner-card"><div class="banner-img">🍕</div><div class="banner-body"><div class="flex-between mb-1"><strong>Friday Special</strong><span class="badge badge-green">Active</span></div><div class="muted" style="font-size:.78rem">20% off all mains, every Friday</div><div class="flex-gap mt-2"><button class="btn btn-secondary btn-sm">✏️ Edit</button><button class="btn btn-danger btn-sm">🗑️</button></div></div></div>
+          <div class="banner-card"><div class="banner-img">🎉</div><div class="banner-body"><div class="flex-between mb-1"><strong>Welcome Offer</strong><span class="badge badge-green">Active</span></div><div class="muted" style="font-size:.78rem">10% off first order with WELCOME10</div><div class="flex-gap mt-2"><button class="btn btn-secondary btn-sm">✏️ Edit</button><button class="btn btn-danger btn-sm">🗑️</button></div></div></div>
+          <div class="banner-card"><div class="banner-img">⭐</div><div class="banner-body"><div class="flex-between mb-1"><strong>Loyalty Launch</strong><span class="badge badge-muted">Inactive</span></div><div class="muted" style="font-size:.78rem">Join our loyalty programme today</div><div class="flex-gap mt-2"><button class="btn btn-primary btn-sm">▶️ Activate</button><button class="btn btn-danger btn-sm">🗑️</button></div></div></div>
+          <div class="banner-card" style="border:2px dashed var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;min-height:220px" onclick="openModal('upload-banner-modal')"><div style="text-align:center;color:var(--text3)"><div style="font-size:2rem">+</div><div style="font-size:.85rem">Upload Banner</div></div></div>
+        </div>
+      </div>
+
+      <!-- POSTS -->
+      <div id="sub-posts" style="display:none">
+        <div class="flex-between mb-2">
+          <p class="muted" style="font-size:.88rem">Posts appear in the Activity Feed on your customer app.</p>
+          <button class="btn btn-primary btn-sm" onclick="openModal('create-post-modal')">+ Create Post</button>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Post</th><th>Type</th><th>Reach</th><th>Published</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+              <tr><td><strong>🍕 New seasonal menu launched!</strong><div class="muted" style="font-size:.75rem">Check out our spring specials...</div></td><td><span class="badge badge-blue">Update</span></td><td>940 push sent</td><td>14 Mar 2026</td><td><span class="badge badge-green">Published</span></td><td><button class="btn-icon">✏️</button><button class="btn-icon">🗑️</button></td></tr>
+              <tr><td><strong>🎉 We've hit 1,000 orders!</strong><div class="muted" style="font-size:.75rem">Thank you to all our amazing customers...</div></td><td><span class="badge badge-green">Milestone</span></td><td>1,200 push sent</td><td>10 Mar 2026</td><td><span class="badge badge-green">Published</span></td><td><button class="btn-icon">✏️</button><button class="btn-icon">🗑️</button></td></tr>
+              <tr><td><strong>⏰ New opening hours</strong><div class="muted" style="font-size:.75rem">We're now open until midnight Fri & Sat</div></td><td><span class="badge badge-amber">Announcement</span></td><td>—</td><td>—</td><td><span class="badge badge-muted">Draft</span></td><td><button class="btn btn-primary btn-sm">Publish</button><button class="btn-icon">🗑️</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- BRANDING -->
+      <div id="sub-branding" style="display:none">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">Brand Identity</div>
+            <div class="form-group mt-2"><label class="form-label">Restaurant Name</label><input class="form-input" value="Mario's Pizzeria"></div>
+            <div class="form-group"><label class="form-label">Tagline</label><input class="form-input" value="Authentic Italian, Delivered Fresh"></div>
+            <div class="form-group"><label class="form-label">Welcome Message</label><textarea class="form-input" rows="2">Welcome to Mario's! Order your favourite pizza...</textarea></div>
+            <div class="form-group"><label class="form-label">Brand Color</label>
+              <div class="flex-gap"><div class="color-swatch" style="background:#003024"></div><input class="form-input" value="#003024" style="width:130px"></div>
+            </div>
+            <button class="btn btn-primary mt-2">Save Branding</button>
+          </div>
+          <div class="card">
+            <div class="card-title">Logo</div>
+            <div class="upload-zone" onclick="alert('File picker would open here')">
+              <div style="font-size:2.5rem;margin-bottom:.75rem">🖼️</div>
+              <div style="font-weight:600;margin-bottom:.35rem">Upload your logo</div>
+              <div class="muted" style="font-size:.82rem">PNG or SVG · Max 2MB · Recommended: 400×400px</div>
+            </div>
+            <div class="muted mt-2" style="font-size:.78rem">Current logo is displayed in the app header and on order receipts.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FEATURE TOGGLES -->
+      <div id="sub-toggles" style="display:none">
+        <p class="muted mb-2" style="font-size:.88rem">Enable or disable modules in your customer app. Changes take effect within 60 seconds.</p>
+        <div class="card">
+          <div id="toggles-list"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="modal-overlay" id="upload-banner-modal">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">🖼️ Upload Banner</div><button class="modal-close" onclick="closeModal('upload-banner-modal')">✕</button></div>
+    <div class="upload-zone mb-2" onclick="alert('File picker opens')"><div style="font-size:2rem">📁</div><div style="margin-top:.5rem;font-weight:600">Click to select image</div><div class="muted" style="font-size:.8rem">JPEG, PNG or WebP · 1200×400px recommended</div></div>
+    <div class="form-group"><label class="form-label">Banner Title</label><input class="form-input" placeholder="e.g. Weekend Special"></div>
+    <div class="form-group"><label class="form-label">Link to (optional)</label><select class="form-select"><option>No link</option><option>Menu page</option><option>Promo code</option><option>Category</option></select></div>
+    <div class="flex-gap" style="justify-content:flex-end;margin-top:1rem"><button class="btn btn-secondary" onclick="closeModal('upload-banner-modal')">Cancel</button><button class="btn btn-primary" onclick="closeModal('upload-banner-modal');alert('✅ Banner uploaded!')">Upload</button></div>
+  </div>
+</div>
+<div class="modal-overlay" id="create-post-modal">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">📝 Create Post</div><button class="modal-close" onclick="closeModal('create-post-modal')">✕</button></div>
+    <div class="form-group"><label class="form-label">Headline</label><input class="form-input" placeholder="e.g. New seasonal specials are here!"></div>
+    <div class="form-group"><label class="form-label">Body</label><textarea class="form-input" rows="4" placeholder="Tell your customers something exciting..."></textarea></div>
+    <div class="form-group"><label class="form-label">Type</label><select class="form-select"><option>Update</option><option>Announcement</option><option>Milestone</option><option>Offer</option></select></div>
+    <div class="form-group"><label class="form-label">Send Push Notification?</label><select class="form-select"><option>Yes — notify all app users</option><option>No — publish silently</option></select></div>
+    <div class="flex-gap" style="justify-content:flex-end;margin-top:1rem"><button class="btn btn-secondary" onclick="closeModal('create-post-modal')">Save Draft</button><button class="btn btn-primary" onclick="closeModal('create-post-modal');alert('✅ Post published!')">Publish Now</button></div>
+  </div>
+</div>
+
+<script src="nav.js"></script>
+<script>
+initNav('appCustomization');
+const features=[
+  {name:'Loyalty Programme',desc:'Points, tiers and reward redemptions',on:true},
+  {name:'Reviews & Ratings',desc:'Customers can rate their orders in-app',on:true},
+  {name:'Live Order Tracking',desc:'GPS tracking for delivery orders',on:true},
+  {name:'Referral Scheme',desc:'Customers refer friends for bonus points',on:false},
+  {name:'Table Ordering (QR)',desc:'Scan-to-order at dine-in tables',on:false},
+  {name:'Pre-order (Schedule Ahead)',desc:'Customers can order up to 7 days in advance',on:true},
+  {name:'Tips in App',desc:'Allow customers to add a tip at checkout',on:true},
+];
+document.getElementById('toggles-list').innerHTML=features.map((f,i)=>`
+  <div class="driver-card">
+    <div class="driver-info"><div style="flex:1"><div class="driver-name">${f.name}</div><div class="muted" style="font-size:.78rem">${f.desc}</div></div></div>
+    <label class="toggle"><input type="checkbox" ${f.on?'checked':''} onchange="this.closest('.driver-card').querySelector('.driver-status').textContent=this.checked?'Enabled':'Disabled'">
+    <div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+    <span class="driver-status ${f.on?'delivering':''}" style="margin-left:.5rem;width:60px;font-size:.78rem">${f.on?'Enabled':'Disabled'}</span>
+  </div>`).join('');
+
+function showSub(id,btn){['banners','posts','branding','toggles'].forEach(s=>document.getElementById('sub-'+s).style.display='none');document.getElementById('sub-'+id).style.display='block';document.querySelectorAll('.sub-nav .sub-tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+</script>
+</body>
+</html>
