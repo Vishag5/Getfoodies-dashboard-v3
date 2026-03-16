@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GetFoodies — Customers</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar">
+      <div class="store-pill">📍 Mario's Pizzeria <span class="dot">▼</span></div>
+      <div class="topbar-right">
+        <select class="date-pill"><option>Today</option><option selected>Last 30 Days</option><option>Last 90 Days</option></select>
+        <button class="notif-btn">🔔<span class="badge">3</span></button>
+        <div class="avatar">MP</div>
+      </div>
+    </header>
+    <div class="page-body">
+      <div class="flex-between mb-2">
+        <h1 class="page-title">Customers (CRM)</h1>
+        <div class="flex-gap">
+          <button class="btn btn-secondary btn-sm">⬇️ Export CSV</button>
+          <button class="btn btn-primary" onclick="openModal('campaign-modal')">📣 Target Segment</button>
+        </div>
+      </div>
+
+      <!-- Charts Section -->
+      <div class="grid-2 mb-2">
+        <div class="card">
+          <div class="card-title">Customer Segments (Last 30 Days)</div>
+          <div class="chart-legend" style="margin-top:.5rem">
+            <div class="legend-item"><div class="legend-dot" style="background:#64b5f6"></div>New (127)</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#A8F140"></div>Returning (1,327)</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#ffb74d"></div>Slipping Away (218)</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#ff5252"></div>Churn Risk (76)</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#6b6b80"></div>Inactive (94)</div>
+          </div>
+          <div class="chart-box"><canvas id="segmentDonut"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Retention Rate Trend (7 Days)</div>
+          <div class="chart-legend" style="margin-top:.5rem">
+            <div class="legend-item"><div class="legend-dot" style="background:#A8F140"></div>Retention %</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#64b5f6"></div>Avg LTV (€)</div>
+          </div>
+          <div class="chart-box"><canvas id="retentionTrend"></canvas></div>
+        </div>
+      </div>
+      <!-- Retention KPIs -->
+      <div class="kpi-grid mb-2">
+        <div class="card"><div class="card-title">Total Customers</div><div class="card-value">1,842</div><div class="card-sub mt-1"><span class="up">▲ 127 new</span> this month</div></div>
+        <div class="card"><div class="card-title">Retention Rate</div><div class="card-value text-neon">72.1%</div><div class="card-sub mt-1"><span class="up">▲ 3.2%</span> vs last month</div></div>
+        <div class="card"><div class="card-title">Avg Lifetime Value</div><div class="card-value">€142.50</div><div class="card-sub mt-1">AOV €29 · Freq 4.9x</div></div>
+        <div class="card"><div class="card-title">Avg Days Between Orders</div><div class="card-value">11.4d</div><div class="card-sub mt-1"><span class="down">▼ 0.8d</span> (improving)</div></div>
+      </div>
+
+      <!-- Segment Filter -->
+      <div class="sub-nav">
+        <button class="sub-tab active" onclick="filterSegment('all',this)">All (1,842)</button>
+        <button class="sub-tab" onclick="filterSegment('whales',this)">👑 Whales (94)</button>
+        <button class="sub-tab" onclick="filterSegment('new',this)">🆕 New (127)</button>
+        <button class="sub-tab" onclick="filterSegment('returning',this)">🔄 Returning (1,327)</button>
+        <button class="sub-tab" onclick="filterSegment('slipping',this)">⏳ Slipping Away (218)</button>
+        <button class="sub-tab" onclick="filterSegment('churn',this)">🚨 Churn Risk (76)</button>
+      </div>
+
+      <div class="flex-between mb-2">
+        <input type="text" class="search-input" placeholder="🔍 Search by name, email, phone...">
+        <div class="flex-gap">
+          <select class="date-pill"><option>Sort: LTV ↓</option><option>Sort: Last Order</option><option>Sort: Total Orders</option></select>
+        </div>
+      </div>
+
+      <div id="segment-label" class="muted mb-1" style="font-size:.82rem">Showing all customers</div>
+
+      <div class="tbl-wrap">
+        <table id="customer-table">
+          <thead><tr><th>Customer</th><th>Phone</th><th>Total Orders</th><th>Last Order</th><th>LTV</th><th>Segment</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr data-segment="whales returning"><td><div class="driver-info"><div class="driver-ava">👑</div><div><div class="driver-name">Emma Walsh</div><div class="muted" style="font-size:.75rem">emma@email.com</div></div></div></td><td class="muted">+353 87 111 2233</td><td>32</td><td>Today</td><td><strong class="text-neon">€890.40</strong></td><td><span class="badge badge-green">Whale</span></td><td><button class="btn btn-primary btn-sm">Reward</button><button class="btn-icon">👁️</button></td></tr>
+            <tr data-segment="whales returning"><td><div class="driver-info"><div class="driver-ava">🔥</div><div><div class="driver-name">James O'Brien</div><div class="muted" style="font-size:.75rem">james@email.com</div></div></div></td><td class="muted">+353 85 444 5566</td><td>27</td><td>Yesterday</td><td><strong class="text-neon">€720.10</strong></td><td><span class="badge badge-green">Whale</span></td><td><button class="btn btn-primary btn-sm">Reward</button><button class="btn-icon">👁️</button></td></tr>
+            <tr data-segment="returning"><td><div class="driver-info"><div class="driver-ava">⭐</div><div><div class="driver-name">Arjun Patel</div><div class="muted" style="font-size:.75rem">arjun@email.com</div></div></div></td><td class="muted">+353 83 777 8899</td><td>18</td><td>3 days ago</td><td><strong>€480.20</strong></td><td><span class="badge badge-blue">Returning</span></td><td><button class="btn btn-primary btn-sm">Reward</button><button class="btn-icon">👁️</button></td></tr>
+            <tr data-segment="new"><td><div class="driver-info"><div class="driver-ava">🆕</div><div><div class="driver-name">Aoife Murphy</div><div class="muted" style="font-size:.75rem">aoife@email.com</div></div></div></td><td class="muted">+353 89 000 1122</td><td>1</td><td>Today</td><td><strong>€32.10</strong></td><td><span class="badge badge-blue">New</span></td><td><button class="btn btn-secondary btn-sm">Welcome</button><button class="btn-icon">👁️</button></td></tr>
+            <tr data-segment="slipping"><td><div class="driver-info"><div class="driver-ava">⏳</div><div><div class="driver-name">Cian Byrne</div><div class="muted" style="font-size:.75rem">cian@email.com</div></div></div></td><td class="muted">+353 86 333 4455</td><td>9</td><td>52 days ago</td><td><strong>€245.80</strong></td><td><span class="badge badge-amber">Slipping Away</span></td><td><button class="btn btn-danger btn-sm">Win Back</button><button class="btn-icon">👁️</button></td></tr>
+            <tr data-segment="churn"><td><div class="driver-info"><div class="driver-ava">🚨</div><div><div class="driver-name">Sinéad Walsh</div><div class="muted" style="font-size:.75rem">sinead@email.com</div></div></div></td><td class="muted">+353 82 666 7788</td><td>4</td><td>91 days ago</td><td><strong>€102.40</strong></td><td><span class="badge badge-red">Churn Risk</span></td><td><button class="btn btn-danger btn-sm">Win Back</button><button class="btn-icon">👁️</button></td></tr>
+            <tr data-segment="returning"><td><div class="driver-info"><div class="driver-ava">😊</div><div><div class="driver-name">Daragh Kelly</div><div class="muted" style="font-size:.75rem">daragh@email.com</div></div></div></td><td class="muted">+353 81 999 0011</td><td>12</td><td>8 days ago</td><td><strong>€330.60</strong></td><td><span class="badge badge-blue">Returning</span></td><td><button class="btn btn-primary btn-sm">Reward</button><button class="btn-icon">👁️</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="flex-between mt-2 muted" style="font-size:.82rem">
+        <span id="table-count">Showing 7 of 1,842 customers</span>
+        <div class="flex-gap"><button class="btn btn-secondary btn-sm">← Prev</button><span>Page 1 of 263</span><button class="btn btn-secondary btn-sm">Next →</button></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Campaign Modal -->
+<div class="modal-overlay" id="campaign-modal">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">📣 Send Campaign to Segment</div><button class="modal-close" onclick="closeModal('campaign-modal')">✕</button></div>
+    <div class="form-group"><label class="form-label">Target Segment</label><select class="form-select"><option>Slipping Away (218)</option><option>Churn Risk (76)</option><option>Whales (94)</option><option>New Customers (127)</option></select></div>
+    <div class="form-group"><label class="form-label">Channel</label><select class="form-select"><option>📱 Push Notification</option><option>📧 Email</option><option>💬 SMS</option></select></div>
+    <div class="form-group"><label class="form-label">Message</label><textarea class="form-input" rows="3" placeholder="e.g. We miss you! Here's 15% off your next order..."></textarea></div>
+    <div class="form-group"><label class="form-label">Promo Code (optional)</label><input class="form-input" placeholder="e.g. WINBACK15"></div>
+    <div class="flex-gap" style="justify-content:flex-end;margin-top:1rem">
+      <button class="btn btn-secondary" onclick="closeModal('campaign-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="sendCampaign()">🚀 Send Campaign</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="nav.js"></script>
+<script>
+initNav('customers');
+
+// Segment Donut
+new Chart(document.getElementById('segmentDonut'),{
+  type:'doughnut',
+  data:{labels:['New','Returning','Slipping Away','Churn Risk','Inactive'],
+    datasets:[{data:[127,1327,218,76,94],backgroundColor:['#64b5f6','#A8F140','#ffb74d','#ff5252','#3a3a5c'],borderWidth:2,borderColor:'#12121a',hoverOffset:6}]},
+  options:{responsive:true,maintainAspectRatio:false,cutout:'65%',plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.label}: ${ctx.raw} customers`}}}}
+});
+
+// Retention Trend
+new Chart(document.getElementById('retentionTrend'),{
+  type:'line',
+  data:{labels:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+    datasets:[
+      {label:'Retention %',data:[68.2,70.1,69.8,71.4,73.0,74.2,72.1],borderColor:'#A8F140',backgroundColor:'rgba(168,241,64,.08)',borderWidth:2,tension:.4,fill:true,yAxisID:'y'},
+      {label:'Avg LTV (€)',data:[138,139,140,141,142,143,142.5],borderColor:'#64b5f6',borderDash:[4,4],borderWidth:2,tension:.4,pointRadius:3,yAxisID:'y1'}
+    ]},
+  options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},scales:{
+    x:{grid:{display:false},ticks:{color:'#6b6b80',font:{size:10}}},
+    y:{position:'left',grid:{color:'#2a2a3e'},ticks:{color:'#6b6b80',callback:v=>v+'%'},border:{display:false}},
+    y1:{position:'right',grid:{display:false},ticks:{color:'#64b5f6',callback:v=>'€'+v},border:{display:false}}
+  },plugins:{legend:{display:false}}}
+});
+function filterSegment(seg,btn){
+  document.querySelectorAll('.sub-nav .sub-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const rows=document.querySelectorAll('#customer-table tbody tr');
+  rows.forEach(r=>{r.style.display=(seg==='all'||r.dataset.segment.includes(seg))?'':'none';});
+  const labels={'all':'Showing all customers','whales':'Showing high-value "Whale" customers','new':'Showing new customers (first order this period)','returning':'Showing returning customers','slipping':'Showing customers who haven\'t ordered in 45-90 days — win them back!','churn':'Showing high churn risk — act now!'};
+  document.getElementById('segment-label').textContent=labels[seg]||'';
+}
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+function sendCampaign(){closeModal('campaign-modal');alert('✅ Campaign sent! Track performance in the Marketing tab.');}
+</script>
+</body>
+</html>

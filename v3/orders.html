@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GetFoodies — Orders & Operations</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar">
+      <div class="store-pill">📍 <span id="store-name">Mario's Pizzeria</span> <span class="dot">▼</span></div>
+      <div class="topbar-right">
+        <button class="notif-btn">🔔<span class="badge">3</span></button>
+        <div class="avatar">MP</div>
+      </div>
+    </header>
+    <div class="page-body">
+      <h1 class="page-title">Orders &amp; Operations</h1>
+
+      <!-- Sub-navigation -->
+      <div class="sub-nav">
+        <button class="sub-tab active" onclick="showSub('realtime',this)">⚡ Real-time Orders</button>
+        <button class="sub-tab" onclick="showSub('history',this)">📋 Order History</button>
+        <button class="sub-tab" onclick="showSub('tips',this)">💰 Tips Management</button>
+        <button class="sub-tab" id="drivers-tab" onclick="showSub('drivers',this)">🛵 Drivers Management</button>
+      </div>
+
+      <!-- ===== REAL-TIME ORDERS ===== -->
+      <div id="sub-realtime">
+        <!-- Mini Charts -->
+        <div class="grid-2 mb-2">
+          <div class="card">
+            <div class="card-title">Orders Per Hour (Today)</div>
+            <div class="chart-box"><canvas id="hourlyChart"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="flex-between">
+              <div>
+                <div class="card-title" style="margin-bottom:.5rem">Order Types (Today)</div>
+                <div class="chart-legend">
+                  <div class="legend-item"><div class="legend-dot" style="background:#ff5252"></div>Delivery (34)</div>
+                  <div class="legend-item"><div class="legend-dot" style="background:#64b5f6"></div>Pickup (14)</div>
+                </div>
+                <div class="mt-2">
+                  <div class="card-value" style="font-size:1.5rem">48</div>
+                  <div class="card-sub">total orders today · <span class="text-neon">▲ 12.4%</span></div>
+                </div>
+              </div>
+              <div style="width:120px;height:120px"><canvas id="typeDonut"></canvas></div>
+            </div>
+          </div>
+        </div>
+        <div class="flex-between mb-2">
+          <div class="flex-gap">
+            <span class="badge badge-green">● Live Sync</span>
+            <span class="muted" style="font-size:.82rem">Updates every 10s via socket</span>
+          </div>
+          <div class="flex-gap">
+            <button class="btn btn-secondary btn-sm">🖨️ Print All</button>
+            <button class="btn btn-primary btn-sm" onclick="simulateNewOrder()">+ Simulate Order</button>
+          </div>
+        </div>
+
+        <div class="kanban" id="kanban-board">
+          <!-- NEW ORDERS -->
+          <div>
+            <div class="k-col-head">New / Pending <span class="k-badge" id="new-count">2</span></div>
+            <div id="col-new">
+              <div class="k-card urgent" id="order-1042">
+                <div class="flex-between"><span class="k-id">#1042</span><span class="k-timer red" id="timer-1042">16:22</span></div>
+                <div class="k-customer">Maria Gomez <span class="badge badge-red" style="font-size:.7rem">Delivery</span></div>
+                <div class="k-items">1× Spicy Salami Pizza · 2× Garlic Bread</div>
+                <div style="font-size:.78rem;color:var(--text3);margin-top:4px">📍 14 Dame St, Dublin 2</div>
+                <div class="k-actions">
+                  <button class="btn btn-primary btn-sm" onclick="moveOrder('1042','prep')">✓ Accept</button>
+                  <button class="btn btn-danger btn-sm" onclick="removeOrder('1042')">✕ Decline</button>
+                  <button class="btn btn-secondary btn-sm">🖨️</button>
+                </div>
+              </div>
+              <div class="k-card urgent" id="order-1043">
+                <div class="flex-between"><span class="k-id">#1043</span><span class="k-timer amber" id="timer-1043">03:45</span></div>
+                <div class="k-customer">Thomas Reilly <span class="badge badge-blue" style="font-size:.7rem">Pickup</span></div>
+                <div class="k-items">2× Pepperoni Feast · 1× Chocolate Lava Cake</div>
+                <div class="k-actions">
+                  <button class="btn btn-primary btn-sm" onclick="moveOrder('1043','prep')">✓ Accept</button>
+                  <button class="btn btn-danger btn-sm" onclick="removeOrder('1043')">✕ Decline</button>
+                  <button class="btn btn-secondary btn-sm">🖨️</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PREPARING -->
+          <div>
+            <div class="k-col-head">Preparing <span class="k-badge" id="prep-count">1</span></div>
+            <div id="col-prep">
+              <div class="k-card prep" id="order-1041">
+                <div class="flex-between"><span class="k-id">#1041</span><span class="k-timer amber">09:30</span></div>
+                <div class="k-customer">Sarah Smith <span class="badge badge-amber" style="font-size:.7rem">Delivery</span></div>
+                <div class="k-items">2× Classic Margherita</div>
+                <div class="k-actions">
+                  <button class="btn btn-primary btn-sm" onclick="moveOrder('1041','ready')">Mark Ready</button>
+                  <button class="btn btn-secondary btn-sm">Refund</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- READY -->
+          <div>
+            <div class="k-col-head">Ready for Delivery <span class="k-badge" id="ready-count">1</span></div>
+            <div id="col-ready">
+              <div class="k-card ready" id="order-1040">
+                <div class="flex-between"><span class="k-id">#1040</span><span class="k-timer green">00:55</span></div>
+                <div class="k-customer">John Doe <span class="badge badge-green" style="font-size:.7rem">Delivery</span></div>
+                <div class="k-items">1× Vegan Bowl · 1× Sparkling Water</div>
+                <div class="k-actions">
+                  <button class="btn btn-primary btn-sm" onclick="removeOrder('1040')">Assign Driver</button>
+                  <button class="btn btn-secondary btn-sm">Mark Delivered</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== ORDER HISTORY ===== -->
+      <div id="sub-history" style="display:none">
+        <div class="flex-between mb-2">
+          <div class="flex-gap">
+            <input type="text" class="search-input" placeholder="🔍 Search order #, name, item...">
+            <select class="date-pill">
+              <option>Today</option><option selected>Last 7 Days</option><option>Last 30 Days</option><option>Custom</option>
+            </select>
+            <select class="date-pill">
+              <option>All Types</option><option>Delivery</option><option>Pickup</option>
+            </select>
+          </div>
+          <button class="btn btn-secondary btn-sm">⬇️ Export CSV</button>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Order #</th><th>Date & Time</th><th>Customer</th><th>Items</th><th>Type</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody>
+              <tr><td class="mono text-neon">#1042</td><td class="muted">16 Mar · 01:22</td><td>Maria Gomez</td><td>Salami Pizza, Garlic Bread</td><td><span class="badge badge-red">Delivery</span></td><td><strong>€28.50</strong></td><td><span class="badge badge-amber">Pending</span></td><td><button class="btn-icon">👁️</button><button class="btn-icon">↩️</button></td></tr>
+              <tr><td class="mono text-neon">#1041</td><td class="muted">16 Mar · 01:18</td><td>Sarah Smith</td><td>Classic Margherita ×2</td><td><span class="badge badge-blue">Pickup</span></td><td><strong>€24.00</strong></td><td><span class="badge badge-amber">Preparing</span></td><td><button class="btn-icon">👁️</button><button class="btn-icon">↩️</button></td></tr>
+              <tr><td class="mono text-neon">#1040</td><td class="muted">16 Mar · 01:10</td><td>John Doe</td><td>Vegan Bowl, Water</td><td><span class="badge badge-red">Delivery</span></td><td><strong>€18.90</strong></td><td><span class="badge badge-green">Delivered</span></td><td><button class="btn-icon">👁️</button><button class="btn-icon">↩️</button></td></tr>
+              <tr><td class="mono text-neon">#1039</td><td class="muted">16 Mar · 00:58</td><td>Aoife Murphy</td><td>BBQ Chicken Pizza, Fries</td><td><span class="badge badge-red">Delivery</span></td><td><strong>€32.10</strong></td><td><span class="badge badge-green">Delivered</span></td><td><button class="btn-icon">👁️</button><button class="btn-icon">↩️</button></td></tr>
+              <tr><td class="mono text-neon">#1038</td><td class="muted">15 Mar · 23:44</td><td>Cian Byrne</td><td>Pepperoni Feast, Tiramisu</td><td><span class="badge badge-blue">Pickup</span></td><td><strong>€35.40</strong></td><td><span class="badge badge-green">Collected</span></td><td><button class="btn-icon">👁️</button><button class="btn-icon">↩️</button></td></tr>
+              <tr><td class="mono text-neon">#1037</td><td class="muted">15 Mar · 23:30</td><td>Sinéad Walsh</td><td>Four Cheese Pizza ×2, Salad</td><td><span class="badge badge-red">Delivery</span></td><td><strong>€43.20</strong></td><td><span class="badge badge-red">Refunded</span></td><td><button class="btn-icon">👁️</button><button class="btn-icon">↩️</button></td></tr>
+              <tr><td class="mono text-neon">#1036</td><td class="muted">15 Mar · 22:55</td><td>Daragh Kelly</td><td>Margherita, Garlic Bread</td><td><span class="badge badge-red">Delivery</span></td><td><strong>€22.80</strong></td><td><span class="badge badge-green">Delivered</span></td><td><button class="btn-icon">👁️</button><button class="btn-icon">↩️</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="flex-between mt-2 muted" style="font-size:.82rem">
+          <span>Showing 7 of 312 orders</span>
+          <div class="flex-gap"><button class="btn btn-secondary btn-sm">← Prev</button><span>Page 1 of 45</span><button class="btn btn-secondary btn-sm">Next →</button></div>
+        </div>
+      </div>
+
+      <!-- ===== TIPS MANAGEMENT ===== -->
+      <div id="sub-tips" style="display:none">
+        <div class="grid-2 mb-2">
+          <div class="card"><div class="card-title">Total Tips (Today)</div><div class="card-value text-neon">€84.50</div><div class="card-sub mt-1">Across 12 orders with tips</div></div>
+          <div class="card"><div class="card-title">Pending Payroll Distribution</div><div class="card-value" style="color:var(--warning)">€312.00</div><div class="card-sub mt-1">From last 7 days · <span style="cursor:pointer;color:var(--neon)">Mark as Paid</span></div></div>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Order #</th><th>Date</th><th>Customer</th><th>Tip Amount</th><th>Assigned Driver</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td class="mono text-neon">#1042</td><td class="muted">16 Mar</td><td>Maria Gomez</td><td><strong class="text-neon">€5.00</strong></td><td>Carlos M.</td><td><span class="badge badge-amber">Pending</span></td><td><button class="btn btn-primary btn-sm">Mark Paid</button></td></tr>
+              <tr><td class="mono text-neon">#1040</td><td class="muted">16 Mar</td><td>John Doe</td><td><strong class="text-neon">€3.50</strong></td><td>Anna P.</td><td><span class="badge badge-amber">Pending</span></td><td><button class="btn btn-primary btn-sm">Mark Paid</button></td></tr>
+              <tr><td class="mono text-neon">#1039</td><td class="muted">16 Mar</td><td>Aoife Murphy</td><td><strong class="text-neon">€8.00</strong></td><td>Carlos M.</td><td><span class="badge badge-green">Paid</span></td><td><button class="btn btn-secondary btn-sm">Receipt</button></td></tr>
+              <tr><td class="mono text-neon">#1037</td><td class="muted">15 Mar</td><td>Sinéad Walsh</td><td><strong class="text-neon">€6.00</strong></td><td>Rahul K.</td><td><span class="badge badge-green">Paid</span></td><td><button class="btn btn-secondary btn-sm">Receipt</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="flex-between mt-2">
+          <span class="muted" style="font-size:.82rem">Total paid this week: €226.50 · Pending: €84.50</span>
+          <button class="btn btn-primary">Pay All Pending (€84.50)</button>
+        </div>
+      </div>
+
+      <!-- ===== DRIVERS MANAGEMENT ===== -->
+      <div id="sub-drivers" style="display:none">
+        <div class="sub-nav" style="margin-top:-.5rem">
+          <button class="sub-tab active" onclick="showDriverSub('drivers-list',this)">🛵 Drivers</button>
+          <button class="sub-tab" onclick="showDriverSub('vehicles',this)">🚗 Vehicle Documents</button>
+        </div>
+
+        <div id="drivers-list">
+          <div class="flex-between mb-2">
+            <div class="flex-gap"><input type="text" class="search-input" placeholder="🔍 Search driver..."><select class="date-pill"><option>All Status</option><option>Delivering</option><option>Returning</option><option>Available</option><option>Offline</option></select></div>
+            <button class="btn btn-primary" onclick="openModal('add-driver-modal')">+ Add Driver</button>
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Driver</th><th>Phone</th><th>Status</th><th>Today's Orders</th><th>Today's Distance</th><th>Tip Earned</th><th>Actions</th></tr></thead>
+              <tbody>
+                <tr><td><div class="driver-info"><div class="driver-ava">🛵</div><div><div class="driver-name">Carlos M.</div><div class="muted" style="font-size:.75rem">ID: DRV-001</div></div></div></td><td class="muted">+353 87 123 4567</td><td><span class="badge badge-green">● Delivering</span></td><td>8</td><td>34.2 km</td><td class="text-neon">€28.50</td><td><button class="btn-icon">✏️</button><button class="btn-icon">📞</button></td></tr>
+                <tr><td><div class="driver-info"><div class="driver-ava">🚗</div><div><div class="driver-name">Anna P.</div><div class="muted" style="font-size:.75rem">ID: DRV-002</div></div></div></td><td class="muted">+353 85 987 6543</td><td><span class="badge badge-amber">● Returning</span></td><td>6</td><td>28.1 km</td><td class="text-neon">€19.00</td><td><button class="btn-icon">✏️</button><button class="btn-icon">📞</button></td></tr>
+                <tr><td><div class="driver-info"><div class="driver-ava">🏍️</div><div><div class="driver-name">Rahul K.</div><div class="muted" style="font-size:.75rem">ID: DRV-003</div></div></div></td><td class="muted">+353 83 456 7890</td><td><span class="badge badge-blue">● Available</span></td><td>4</td><td>18.7 km</td><td class="text-neon">€15.00</td><td><button class="btn-icon">✏️</button><button class="btn-icon">📞</button></td></tr>
+                <tr><td><div class="driver-info"><div class="driver-ava">🛵</div><div><div class="driver-name">Mei Lin</div><div class="muted" style="font-size:.75rem">ID: DRV-004</div></div></div></td><td class="muted">+353 89 321 0987</td><td><span class="badge badge-muted">● Offline</span></td><td>0</td><td>—</td><td class="muted">—</td><td><button class="btn-icon">✏️</button><button class="btn-icon">📞</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="vehicles" style="display:none">
+          <div class="flex-between mb-2">
+            <span class="muted" style="font-size:.88rem">Track insurance, license, and MOT expiry for all vehicles</span>
+            <button class="btn btn-primary">+ Add Vehicle</button>
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Driver</th><th>Vehicle</th><th>Reg Number</th><th>Insurance Expiry</th><th>MOT / NCT</th><th>License</th><th>Docs</th></tr></thead>
+              <tbody>
+                <tr><td>Carlos M.</td><td>Honda PCX 125 (🛵)</td><td class="mono">191 D 12345</td><td><span class="badge badge-green">Apr 2026</span></td><td><span class="badge badge-green">Jun 2026</span></td><td><span class="badge badge-green">Valid</span></td><td><button class="btn btn-secondary btn-sm">📎 View</button></td></tr>
+                <tr><td>Anna P.</td><td>Toyota Yaris (🚗)</td><td class="mono">202 D 67890</td><td><span class="badge badge-amber">May 2026</span></td><td><span class="badge badge-green">Sep 2026</span></td><td><span class="badge badge-green">Valid</span></td><td><button class="btn btn-secondary btn-sm">📎 View</button></td></tr>
+                <tr><td>Rahul K.</td><td>Yamaha MT-07 (🏍️)</td><td class="mono">231 D 11223</td><td><span class="badge badge-red">⚠️ Jan 2026</span></td><td><span class="badge badge-amber">Mar 2026</span></td><td><span class="badge badge-green">Valid</span></td><td><button class="btn btn-danger btn-sm">Renew Now</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Add Driver Modal -->
+<div class="modal-overlay" id="add-driver-modal">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">Add New Driver</div><button class="modal-close" onclick="closeModal('add-driver-modal')">✕</button></div>
+    <div class="form-row"><div class="form-group"><label class="form-label">First Name</label><input class="form-input" placeholder="e.g. Carlos"></div><div class="form-group"><label class="form-label">Last Name</label><input class="form-input" placeholder="e.g. Martinez"></div></div>
+    <div class="form-group"><label class="form-label">Phone Number</label><input class="form-input" placeholder="+353 ..."></div>
+    <div class="form-group"><label class="form-label">Vehicle Type</label><select class="form-select"><option>🛵 Scooter</option><option>🚗 Car</option><option>🏍️ Motorcycle</option><option>🚲 Bicycle</option></select></div>
+    <div class="flex-gap" style="justify-content:flex-end;margin-top:1rem">
+      <button class="btn btn-secondary" onclick="closeModal('add-driver-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="closeModal('add-driver-modal')">Add Driver</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="nav.js"></script>
+<script>
+initNav('orders');
+
+// Hourly Orders Chart
+new Chart(document.getElementById('hourlyChart'),{
+  type:'bar',
+  data:{labels:['10','11','12','13','14','15','16','17','18','19','20','21','22','23','00','01'],
+    datasets:[{data:[3,8,15,18,12,9,14,22,35,42,38,28,19,12,6,3],backgroundColor:d=>d.dataIndex>=13?'rgba(168,241,64,.9)':'rgba(168,241,64,.35)',borderRadius:3}]},
+  options:{responsive:true,maintainAspectRatio:false,scales:{
+    x:{grid:{display:false},ticks:{color:'#6b6b80',font:{size:9}}},
+    y:{grid:{color:'#2a2a3e'},ticks:{color:'#6b6b80',font:{size:9}},border:{display:false}}
+  },plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.raw+' orders'}}}}
+});
+
+// Order Types Donut
+new Chart(document.getElementById('typeDonut'),{
+  type:'doughnut',
+  data:{labels:['Delivery','Pickup'],datasets:[{data:[34,14],backgroundColor:['#ff5252','#64b5f6'],borderWidth:2,borderColor:'#12121a',hoverOffset:4}]},
+  options:{responsive:true,maintainAspectRatio:false,cutout:'68%',plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.label}: ${ctx.raw}`}}}}
+});
+// on hash
+if(location.hash==='#drivers'){showSub('drivers',document.getElementById('drivers-tab'));}
+
+let orderTimers={1042:982,1041:570,1040:55};
+setInterval(()=>{Object.keys(orderTimers).forEach(id=>{const el=document.getElementById('timer-'+id);if(el){orderTimers[id]++;const s=orderTimers[id];const t=`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;el.textContent=t;el.className='k-timer '+(s>900?'red':s>600?'amber':'green');}});},1000);
+
+function showSub(id,btn){
+  ['realtime','history','tips','drivers'].forEach(s=>document.getElementById('sub-'+s).style.display='none');
+  document.getElementById('sub-'+id).style.display='block';
+  document.querySelectorAll('.sub-nav .sub-tab').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+}
+function showDriverSub(id,btn){
+  ['drivers-list','vehicles'].forEach(s=>document.getElementById(s).style.display='none');
+  document.getElementById(id).style.display='block';
+  btn.closest('.sub-nav').querySelectorAll('.sub-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function moveOrder(id,col){
+  const card=document.getElementById('order-'+id);
+  if(!card)return;
+  const dest=document.getElementById('col-'+col);
+  card.className='k-card '+(col==='prep'?'prep':'ready');
+  card.querySelector('.k-actions button').textContent=col==='prep'?'Mark Ready':'Assign Driver';
+  if(col==='prep'){card.querySelector('.k-actions').innerHTML='<button class="btn btn-primary btn-sm" onclick="moveOrder(\''+id+'\',\'ready\')">Mark Ready</button><button class="btn btn-secondary btn-sm">Refund</button>';}
+  else{card.querySelector('.k-actions').innerHTML='<button class="btn btn-primary btn-sm" onclick="removeOrder(\''+id+'\')">Assign Driver</button><button class="btn btn-secondary btn-sm">Mark Delivered</button>';}
+  dest.prepend(card);
+  updateCounts();
+}
+function removeOrder(id){const card=document.getElementById('order-'+id);if(card)card.remove();updateCounts();}
+function updateCounts(){
+  document.getElementById('new-count').textContent=document.getElementById('col-new').children.length;
+  document.getElementById('prep-count').textContent=document.getElementById('col-prep').children.length;
+  document.getElementById('ready-count').textContent=document.getElementById('col-ready').children.length;
+}
+let simId=1044;
+function simulateNewOrder(){
+  const names=['Fiona Maguire','Patrick Dunne','Niamh Farrell','Conor O\'Sullivan'];
+  const items=['Margherita ×2','BBQ Chicken Pizza','Vegan Bowl, Water','Four Cheese, Fries'];
+  const n=names[Math.floor(Math.random()*names.length)];
+  const it=items[Math.floor(Math.random()*items.length)];
+  const id=simId++;
+  orderTimers[id]=0;
+  const card=document.createElement('div');
+  card.className='k-card urgent'; card.id='order-'+id;
+  card.innerHTML=`<div class="flex-between"><span class="k-id">#${id}</span><span class="k-timer green" id="timer-${id}">00:00</span></div><div class="k-customer">${n} <span class="badge badge-red" style="font-size:.7rem">Delivery</span></div><div class="k-items">${it}</div><div class="k-actions"><button class="btn btn-primary btn-sm" onclick="moveOrder('${id}','prep')">✓ Accept</button><button class="btn btn-danger btn-sm" onclick="removeOrder('${id}')">✕ Decline</button></div>`;
+  document.getElementById('col-new').prepend(card);
+  updateCounts();
+}
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+</script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GetFoodies — Support</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.faq-item{border-bottom:1px solid var(--border);padding:.9rem 0;cursor:pointer}
+.faq-q{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:.92rem}
+.faq-a{display:none;font-size:.88rem;color:var(--text2);line-height:1.6;padding-top:.65rem}
+.faq-item.open .faq-a{display:block}
+.faq-item.open .faq-chevron{transform:rotate(180deg)}
+.faq-chevron{transition:.2s;flex-shrink:0}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar">
+      <div class="store-pill">📍 Mario's Pizzeria <span class="dot">▼</span></div>
+      <div class="topbar-right"><button class="notif-btn">🔔<span class="badge">3</span></button><div class="avatar">MP</div></div>
+    </header>
+    <div class="page-body">
+      <h1 class="page-title">Support</h1>
+
+      <!-- Search -->
+      <div style="max-width:600px;margin-bottom:1.5rem">
+        <input type="text" class="form-input" id="faq-search" onkeyup="searchFAQ()" placeholder="🔍 Search help articles... e.g. 'how to 86 an item'" style="font-size:.95rem;padding:.85rem 1.1rem">
+        <div class="muted mt-1" style="font-size:.8rem">📚 Browse 40+ help articles or open a ticket below</div>
+      </div>
+
+      <div class="sub-nav">
+        <button class="sub-tab active" onclick="showSub('faq',this)">📚 FAQ</button>
+        <button class="sub-tab" onclick="showSub('feedback',this)">💬 Feedback</button>
+        <button class="sub-tab" onclick="showSub('bugreport',this)">🐛 Bug Report</button>
+        <button class="sub-tab" onclick="showSub('tickets',this)">🎫 My Tickets</button>
+      </div>
+
+      <!-- FAQ -->
+      <div id="sub-faq">
+        <div class="card">
+          <div class="card-title mb-2">Frequently Asked Questions</div>
+          <div id="faq-list"></div>
+        </div>
+
+        <div class="card mt-2" style="text-align:center;padding:2rem">
+          <div style="font-size:1.5rem;margin-bottom:.75rem">💬</div>
+          <div style="font-weight:700;margin-bottom:.4rem">Didn't find your answer?</div>
+          <p class="muted mb-2" style="font-size:.88rem">Our support team responds within 2 hours during business hours (Mon–Fri, 9am–6pm).</p>
+          <div class="flex-gap" style="justify-content:center;gap:1rem">
+            <button class="btn btn-secondary" onclick="showSub('feedback',document.querySelectorAll('.sub-nav .sub-tab')[1])">💬 Send Feedback</button>
+            <button class="btn btn-primary" onclick="showSub('bugreport',document.querySelectorAll('.sub-nav .sub-tab')[2])">🎫 Open a Ticket</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- FEEDBACK -->
+      <div id="sub-feedback" style="display:none">
+        <div style="max-width:620px">
+          <div class="card">
+            <div class="card-title">💬 Share Your Feedback</div>
+            <p class="muted mb-2 mt-1" style="font-size:.88rem">Your feedback directly shapes the GetFoodies product roadmap.</p>
+            <div class="form-group"><label class="form-label">Category</label><select class="form-select"><option>Feature Request</option><option>Dashboard UX</option><option>Customer App</option><option>Performance / Speed</option><option>Other</option></select></div>
+            <div class="form-group"><label class="form-label">Your Feedback</label><textarea class="form-input" rows="5" placeholder="Tell us what you love, what's frustrating, or what you wish existed..."></textarea></div>
+            <div class="form-group"><label class="form-label">Urgency</label>
+              <div class="flex-gap">
+                <label style="font-size:.88rem"><input type="radio" name="urgency" value="low"> 😊 Just an idea</label>
+                <label style="font-size:.88rem"><input type="radio" name="urgency" value="med" checked> 🤔 Somewhat important</label>
+                <label style="font-size:.88rem"><input type="radio" name="urgency" value="high"> 🔥 Critical for my business</label>
+              </div>
+            </div>
+            <button class="btn btn-primary" onclick="alert('✅ Thank you! Our product team will review your feedback.')">Submit Feedback</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BUG REPORT -->
+      <div id="sub-bugreport" style="display:none">
+        <div style="max-width:620px">
+          <div class="card">
+            <div class="card-title">🐛 Report a Bug</div>
+            <p class="muted mb-2 mt-1" style="font-size:.88rem">Help us fix issues fast by giving us as much detail as possible.</p>
+            <div class="form-group"><label class="form-label">Area Affected</label><select class="form-select"><option>Live Operations / Orders</option><option>Menu Management</option><option>Customer App</option><option>Marketing / Campaigns</option><option>Payments</option><option>Driver Management</option><option>Dashboard / Analytics</option><option>Other</option></select></div>
+            <div class="form-group"><label class="form-label">Summary (one line)</label><input class="form-input" placeholder="e.g. Accept button not responding on Chrome mobile"></div>
+            <div class="form-group"><label class="form-label">Steps to Reproduce</label><textarea class="form-input" rows="4" placeholder="1. Go to Orders tab&#10;2. Click Accept on order #1042&#10;3. Nothing happens"></textarea></div>
+            <div class="form-group"><label class="form-label">Expected vs Actual</label><textarea class="form-input" rows="3" placeholder="Expected: Order moves to Preparing&#10;Actual: Nothing happens, no error shown"></textarea></div>
+            <div class="form-group"><label class="form-label">Severity</label><select class="form-select"><option>🔴 High — blocking my business</option><option>🟡 Medium — workaround exists</option><option>🟢 Low — cosmetic / minor</option></select></div>
+            <button class="btn btn-primary" onclick="alert('🐛 Bug report submitted! Ticket #BUG-2847 created. We\'ll update you by email within 24 hours.')">Submit Bug Report</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TICKETS -->
+      <div id="sub-tickets" style="display:none">
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Ticket #</th><th>Subject</th><th>Area</th><th>Created</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+              <tr><td class="mono text-neon">#BUG-2840</td><td>POS sync intermittently failing</td><td><span class="badge badge-muted">Integrations</span></td><td>12 Mar</td><td><span class="badge badge-green">Resolved ✓</span></td><td><button class="btn-icon">👁️</button></td></tr>
+              <tr><td class="mono text-neon">#REQ-1192</td><td>Feature: Schedule campaign by segment</td><td><span class="badge badge-muted">Marketing</span></td><td>8 Mar</td><td><span class="badge badge-blue">In Review</span></td><td><button class="btn-icon">👁️</button></td></tr>
+              <tr><td class="mono text-neon">#BUG-2798</td><td>Driver GPS not updating on map</td><td><span class="badge badge-muted">Live Ops</span></td><td>1 Mar</td><td><span class="badge badge-green">Resolved ✓</span></td><td><button class="btn-icon">👁️</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="muted mt-2" style="font-size:.82rem">3 total tickets · 2 resolved · 1 in review</div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="nav.js"></script>
+<script>
+initNav('support');
+const faqs=[
+  {q:'How do I mark an item as sold out (86)?',a:'Go to Menu Management → Items tab. Find the item and click the green toggle on the card to switch it to 86\'d (sold out). The item will immediately disappear from the customer app. You can also 86 items directly from the Action Centre alert on the Home dashboard.'},
+  {q:'How do I accept or decline a new order?',a:'Go to Orders & Operations → Real-time Orders. New orders appear in the left column with green "Accept" and red "Decline" buttons. You can also simulate and manage orders from the Home dashboard\'s Live Order Queue.'},
+  {q:'How do I create a promo code?',a:'Navigate to Marketing → Promo Codes. Click "+ Create Promo Code". Fill in the code, discount type (%), minimum spend, expiry date, and max uses. Click Create Code.'},
+  {q:'How do I add a new driver?',a:'Go to Orders & Operations → Drivers Management. Click "+ Add Driver", enter their name, phone number, and vehicle type. An app invite will be sent to their phone.'},
+  {q:'How do I sync my menu with the POS?',a:'Go to Menu Management. You\'ll see a "POS Synced · Xm ago" badge in the top bar. Click "Sync POS" to force an immediate sync. ZoneSoft POS syncs automatically every 5 minutes.'},
+  {q:'How do I create a win-back campaign for lapsed customers?',a:'Go to Customers → filter by the "Slipping Away" or "Churn Risk" segment. Click "Target Segment" at the top right, choose your channel (SMS, Email, Push), write your message, optionally attach a promo code, and send.'},
+  {q:'How do I change my delivery zones and fees?',a:'Go to Settings → Delivery. You\'ll see your current zones listed with postal code coverage and fees. Click ✏️ to edit an existing zone or "+ Add Zone" to create a new one.'},
+  {q:'How is my Commission Savings calculated on the Home dashboard?',a:'The Lifetime Commission Savings widget shows how much you\'ve saved by taking direct orders through GetFoodies instead of paying marketplace commissions. It\'s calculated as: Total GMV × Comparison Rate (default: 25% Deliveroo). You can change the comparison platform under the widget.'},
+  {q:'How do I add a team member or staff login?',a:'Go to Settings → User Management. Click "+ Add Team Member", enter their email, and assign a role (Full Admin, Manager, or Kitchen Staff only). An email invite will be sent automatically.'},
+  {q:'Why is my POS sync showing a warning?',a:'A sync warning usually means the connection between GetFoodies and your POS has timed out. Go to Integrations → POS tab and click "Force Sync". If the error persists, try disconnecting and reconnecting ZoneSoft from the Integrations page.'},
+];
+function renderFAQ(items){
+  document.getElementById('faq-list').innerHTML=items.map((f,i)=>`
+    <div class="faq-item" id="faq-${i}" onclick="toggleFAQ(${i})">
+      <div class="faq-q">${f.q}<span class="faq-chevron">▾</span></div>
+      <div class="faq-a">${f.a}</div>
+    </div>`).join('');
+}
+renderFAQ(faqs);
+function toggleFAQ(i){document.getElementById('faq-'+i).classList.toggle('open');}
+function searchFAQ(){
+  const q=document.getElementById('faq-search').value.toLowerCase();
+  const filtered=faqs.filter(f=>f.q.toLowerCase().includes(q)||f.a.toLowerCase().includes(q));
+  renderFAQ(q?filtered:faqs);
+}
+function showSub(id,btn){['faq','feedback','bugreport','tickets'].forEach(s=>document.getElementById('sub-'+s).style.display='none');document.getElementById('sub-'+id).style.display='block';document.querySelectorAll('.sub-nav .sub-tab').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');}
+</script>
+</body>
+</html>
