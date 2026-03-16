@@ -80,13 +80,13 @@
         <table id="customer-table">
           <thead><tr><th>Customer</th><th>Phone</th><th>Total Orders</th><th>Last Order</th><th>LTV</th><th>Segment</th><th>Actions</th></tr></thead>
           <tbody>
-            <tr data-segment="whales returning"><td><div class="driver-info"><div class="driver-ava">👑</div><div><div class="driver-name">Emma Walsh</div><div class="muted" style="font-size:.75rem">emma@email.com</div></div></div></td><td class="muted">+353 87 111 2233</td><td>32</td><td>Today</td><td><strong class="text-neon">€890.40</strong></td><td><span class="badge badge-green">Whale</span></td><td><button class="btn btn-primary btn-sm">Reward</button><button class="btn-icon">👁️</button></td></tr>
-            <tr data-segment="whales returning"><td><div class="driver-info"><div class="driver-ava">🔥</div><div><div class="driver-name">James O'Brien</div><div class="muted" style="font-size:.75rem">james@email.com</div></div></div></td><td class="muted">+353 85 444 5566</td><td>27</td><td>Yesterday</td><td><strong class="text-neon">€720.10</strong></td><td><span class="badge badge-green">Whale</span></td><td><button class="btn btn-primary btn-sm">Reward</button><button class="btn-icon">👁️</button></td></tr>
-            <tr data-segment="returning"><td><div class="driver-info"><div class="driver-ava">⭐</div><div><div class="driver-name">Arjun Patel</div><div class="muted" style="font-size:.75rem">arjun@email.com</div></div></div></td><td class="muted">+353 83 777 8899</td><td>18</td><td>3 days ago</td><td><strong>€480.20</strong></td><td><span class="badge badge-blue">Returning</span></td><td><button class="btn btn-primary btn-sm">Reward</button><button class="btn-icon">👁️</button></td></tr>
-            <tr data-segment="new"><td><div class="driver-info"><div class="driver-ava">🆕</div><div><div class="driver-name">Aoife Murphy</div><div class="muted" style="font-size:.75rem">aoife@email.com</div></div></div></td><td class="muted">+353 89 000 1122</td><td>1</td><td>Today</td><td><strong>€32.10</strong></td><td><span class="badge badge-blue">New</span></td><td><button class="btn btn-secondary btn-sm">Welcome</button><button class="btn-icon">👁️</button></td></tr>
-            <tr data-segment="slipping"><td><div class="driver-info"><div class="driver-ava">⏳</div><div><div class="driver-name">Cian Byrne</div><div class="muted" style="font-size:.75rem">cian@email.com</div></div></div></td><td class="muted">+353 86 333 4455</td><td>9</td><td>52 days ago</td><td><strong>€245.80</strong></td><td><span class="badge badge-amber">Slipping Away</span></td><td><button class="btn btn-danger btn-sm">Win Back</button><button class="btn-icon">👁️</button></td></tr>
-            <tr data-segment="churn"><td><div class="driver-info"><div class="driver-ava">🚨</div><div><div class="driver-name">Sinéad Walsh</div><div class="muted" style="font-size:.75rem">sinead@email.com</div></div></div></td><td class="muted">+353 82 666 7788</td><td>4</td><td>91 days ago</td><td><strong>€102.40</strong></td><td><span class="badge badge-red">Churn Risk</span></td><td><button class="btn btn-danger btn-sm">Win Back</button><button class="btn-icon">👁️</button></td></tr>
-            <tr data-segment="returning"><td><div class="driver-info"><div class="driver-ava">😊</div><div><div class="driver-name">Daragh Kelly</div><div class="muted" style="font-size:.75rem">daragh@email.com</div></div></div></td><td class="muted">+353 81 999 0011</td><td>12</td><td>8 days ago</td><td><strong>€330.60</strong></td><td><span class="badge badge-blue">Returning</span></td><td><button class="btn btn-primary btn-sm">Reward</button><button class="btn-icon">👁️</button></td></tr>
+            <tr data-segment="whales returning"><td><div class="driver-info"><div class="driver-ava">👑</div><div><div class="driver-name">Emma Walsh</div><div class="muted" style="font-size:.75rem">emma@email.com</div></div></div></td><td class="muted">+353 87 111 2233</td><td>32</td><td>Today</td><td><strong class="text-neon">€890.40</strong></td><td><span class="badge badge-green">Whale</span></td><td><button class="btn btn-primary btn-sm" onclick="openDrawer(this, 'reward')">Reward</button><button class="btn-icon">👁️</button></td></tr>
+            <tr data-segment="whales returning"><td><div class="driver-info"><div class="driver-ava">🔥</div><div><div class="driver-name">James O'Brien</div><div class="muted" style="font-size:.75rem">james@email.com</div></div></div></td><td class="muted">+353 85 444 5566</td><td>27</td><td>Yesterday</td><td><strong class="text-neon">€720.10</strong></td><td><span class="badge badge-green">Whale</span></td><td><button class="btn btn-primary btn-sm" onclick="openDrawer(this, 'reward')">Reward</button><button class="btn-icon">👁️</button></td></tr>
+            <tr data-segment="returning"><td><div class="driver-info"><div class="driver-ava">⭐</div><div><div class="driver-name">Arjun Patel</div><div class="muted" style="font-size:.75rem">arjun@email.com</div></div></div></td><td class="muted">+353 83 777 8899</td><td>18</td><td>3 days ago</td><td><strong>€480.20</strong></td><td><span class="badge badge-blue">Returning</span></td><td><button class="btn btn-primary btn-sm" onclick="openDrawer(this, 'reward')">Reward</button><button class="btn-icon">👁️</button></td></tr>
+            <tr data-segment="new"><td><div class="driver-info"><div class="driver-ava">🆕</div><div><div class="driver-name">Aoife Murphy</div><div class="muted" style="font-size:.75rem">aoife@email.com</div></div></div></td><td class="muted">+353 89 000 1122</td><td>1</td><td>Today</td><td><strong>€32.10</strong></td><td><span class="badge badge-blue">New</span></td><td><button class="btn btn-secondary btn-sm" onclick="openDrawer(this, 'welcome')">Welcome</button><button class="btn-icon">👁️</button></td></tr>
+            <tr data-segment="slipping"><td><div class="driver-info"><div class="driver-ava">⏳</div><div><div class="driver-name">Cian Byrne</div><div class="muted" style="font-size:.75rem">cian@email.com</div></div></div></td><td class="muted">+353 86 333 4455</td><td>9</td><td>52 days ago</td><td><strong>€245.80</strong></td><td><span class="badge badge-amber">Slipping Away</span></td><td><button class="btn btn-danger btn-sm" onclick="openDrawer(this, 'winback')">Win Back</button><button class="btn-icon">👁️</button></td></tr>
+            <tr data-segment="churn"><td><div class="driver-info"><div class="driver-ava">🚨</div><div><div class="driver-name">Sinéad Walsh</div><div class="muted" style="font-size:.75rem">sinead@email.com</div></div></div></td><td class="muted">+353 82 666 7788</td><td>4</td><td>91 days ago</td><td><strong>€102.40</strong></td><td><span class="badge badge-red">Churn Risk</span></td><td><button class="btn btn-danger btn-sm" onclick="openDrawer(this, 'winback')">Win Back</button><button class="btn-icon">👁️</button></td></tr>
+            <tr data-segment="returning"><td><div class="driver-info"><div class="driver-ava">😊</div><div><div class="driver-name">Daragh Kelly</div><div class="muted" style="font-size:.75rem">daragh@email.com</div></div></div></td><td class="muted">+353 81 999 0011</td><td>12</td><td>8 days ago</td><td><strong>€330.60</strong></td><td><span class="badge badge-blue">Returning</span></td><td><button class="btn btn-primary btn-sm" onclick="openDrawer(this, 'reward')">Reward</button><button class="btn-icon">👁️</button></td></tr>
           </tbody>
         </table>
       </div>
@@ -109,6 +109,31 @@
     <div class="flex-gap" style="justify-content:flex-end;margin-top:1rem">
       <button class="btn btn-secondary" onclick="closeModal('campaign-modal')">Cancel</button>
       <button class="btn btn-primary" onclick="sendCampaign()">🚀 Send Campaign</button>
+    </div>
+  </div>
+</div>
+
+<!-- CRM Action Drawer -->
+<div class="crm-overlay" id="crmOverlay" onclick="closeDrawer()"></div>
+<div class="crm-drawer" id="crmDrawer">
+  <div class="cd-header">
+    <div class="cd-title-box">
+      <div class="cd-name" id="cdName">Customer Name</div>
+      <div id="cdSegmentBadge"></div>
+    </div>
+    <button class="cd-close" onclick="closeDrawer()">✕</button>
+  </div>
+  <div class="cd-body">
+    <div class="cd-section-title">Customer Context</div>
+    <div class="cd-info-grid">
+      <div><div class="cd-info-label">Total Orders</div><div class="cd-info-val" id="cdTotal">--</div></div>
+      <div><div class="cd-info-label">Lifetime Value</div><div class="cd-info-val text-neon" id="cdLTV">--</div></div>
+      <div><div class="cd-info-label">Last Order</div><div class="cd-info-val" id="cdLastOrder">--</div></div>
+      <div><div class="cd-info-label">Contact</div><div class="cd-info-val" id="cdPhone" style="font-size:.75rem">--</div></div>
+    </div>
+    <div class="cd-section-title">Quick Actions</div>
+    <div class="cd-action-list" id="cdActionList">
+      <!-- Actions injected dynamically -->
     </div>
   </div>
 </div>
@@ -151,6 +176,72 @@ function filterSegment(seg,btn){
 function openModal(id){document.getElementById(id).classList.add('open');}
 function closeModal(id){document.getElementById(id).classList.remove('open');}
 function sendCampaign(){closeModal('campaign-modal');alert('✅ Campaign sent! Track performance in the Marketing tab.');}
+
+function openDrawer(btn, actionType) {
+  const row = btn.closest('tr');
+  const name = row.querySelector('.driver-name').textContent;
+  const phone = row.querySelectorAll('td')[1].textContent;
+  const orders = row.querySelectorAll('td')[2].textContent;
+  const lastOrder = row.querySelectorAll('td')[3].textContent;
+  const ltvHtml = row.querySelectorAll('td')[4].innerHTML;
+  const badgeHtml = row.querySelectorAll('td')[5].innerHTML;
+
+  document.getElementById('cdName').textContent = name;
+  document.getElementById('cdSegmentBadge').innerHTML = badgeHtml;
+  document.getElementById('cdPhone').textContent = phone;
+  document.getElementById('cdTotal').textContent = orders;
+  document.getElementById('cdLastOrder').textContent = lastOrder;
+  document.getElementById('cdLTV').innerHTML = ltvHtml;
+
+  const actionList = document.getElementById('cdActionList');
+  if (actionType === 'reward') {
+    actionList.innerHTML = `
+      <div class="cd-action-btn" onclick="triggerAction('Points added!')">
+        <div class="cd-action-icon" style="background:rgba(168,241,64,.15);color:#A8F140">🌟</div>
+        <div class="cd-action-text"><div class="cd-action-title">Add Loyalty Points</div><div class="cd-action-desc">Credit +50 points to their balance</div></div>
+      </div>
+      <div class="cd-action-btn" onclick="triggerAction('Reward SMS compiled!')">
+        <div class="cd-action-icon" style="background:rgba(100,181,246,.15);color:#64b5f6">🎁</div>
+        <div class="cd-action-text"><div class="cd-action-title">Send Surprise Reward</div><div class="cd-action-desc">Text a 10% off promo code</div></div>
+      </div>
+    `;
+  } else if (actionType === 'welcome') {
+    actionList.innerHTML = `
+      <div class="cd-action-btn" onclick="triggerAction('Welcome SMS compiled!')">
+        <div class="cd-action-icon" style="background:rgba(100,181,246,.15);color:#64b5f6">👋</div>
+        <div class="cd-action-text"><div class="cd-action-title">Send Welcome SMS</div><div class="cd-action-desc">Offer 5% off their 2nd order</div></div>
+      </div>
+      <div class="cd-action-btn" onclick="triggerAction('Enrolled in loyalty!')">
+        <div class="cd-action-icon" style="background:rgba(168,241,64,.15);color:#A8F140">✨</div>
+        <div class="cd-action-text"><div class="cd-action-title">Enroll in Loyalty</div><div class="cd-action-desc">Create account with current order</div></div>
+      </div>
+    `;
+  } else if (actionType === 'winback') {
+    actionList.innerHTML = `
+      <div class="cd-action-btn" onclick="triggerAction('Win-back campaign compiled!')">
+        <div class="cd-action-icon" style="background:rgba(255,82,82,.15);color:#ff5252">🚨</div>
+        <div class="cd-action-text"><div class="cd-action-title">Aggressive Win-Back</div><div class="cd-action-desc">Send 20% off expiring in 48h</div></div>
+      </div>
+      <div class="cd-action-btn" onclick="triggerAction('Push notification triggered!')">
+        <div class="cd-action-icon" style="background:rgba(255,183,77,.15);color:#ffb74d">📱</div>
+        <div class="cd-action-text"><div class="cd-action-title">Send Push Alert</div><div class="cd-action-desc">"We miss you! Free side today."</div></div>
+      </div>
+    `;
+  }
+
+  document.getElementById('crmOverlay').classList.add('open');
+  document.getElementById('crmDrawer').classList.add('open');
+}
+
+function closeDrawer() {
+  document.getElementById('crmOverlay').classList.remove('open');
+  document.getElementById('crmDrawer').classList.remove('open');
+}
+
+function triggerAction(msg) {
+  closeDrawer();
+  setTimeout(() => alert('✅ ' + msg), 300);
+}
 </script>
 </body>
 </html>

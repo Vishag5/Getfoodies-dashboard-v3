@@ -239,3 +239,25 @@ tbody tr:hover td{background:rgba(168,241,64,.03)}
 .sparkline-canvas{display:block}
 .mono{font-family:'JetBrains Mono',monospace}
 
+/* ---- CRM DRAWER ---- */
+.crm-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;opacity:0;pointer-events:none;transition:opacity .25s ease;backdrop-filter:blur(2px)}
+.crm-overlay.open{opacity:1;pointer-events:auto}
+.crm-drawer{position:fixed;top:0;right:0;bottom:0;width:400px;max-width:90vw;background:var(--surface);border-left:1px solid var(--border);z-index:10000;transform:translateX(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);box-shadow:-5px 0 25px rgba(0,0,0,.5);display:flex;flex-direction:column}
+.crm-drawer.open{transform:translateX(0)}
+.cd-header{padding:1.5rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:flex-start}
+.cd-title-box{display:flex;flex-direction:column;gap:.4rem}
+.cd-name{font-size:1.2rem;font-weight:700;display:flex;align-items:center;gap:.5rem}
+.cd-close{background:rgba(255,255,255,.05);border:none;color:var(--text);width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.1rem;transition:background .2s}
+.cd-close:hover{background:rgba(255,255,255,.1)}
+.cd-body{padding:1.5rem;flex:1;overflow-y:auto}
+.cd-section-title{font-size:.75rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.8rem}
+.cd-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:2rem;background:var(--bg);padding:1rem;border-radius:8px;border:1px solid var(--border)}
+.cd-info-label{font-size:.65rem;color:var(--text3);margin-bottom:.2rem}
+.cd-info-val{font-size:.85rem;font-weight:700}
+.cd-action-list{display:flex;flex-direction:column;gap:.75rem}
+.cd-action-btn{display:flex;align-items:center;gap:1rem;padding:1rem;background:var(--surface2);border:1px solid var(--border);border-radius:12px;cursor:pointer;text-align:left;transition:all .2s;color:inherit;text-decoration:none;width:100%}
+.cd-action-btn:hover{background:var(--bg);border-color:var(--neon);transform:translateY(-2px)}
+.cd-action-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.25rem;flex-shrink:0}
+.cd-action-text{flex:1}
+.cd-action-title{font-weight:700;font-size:.9rem;color:var(--text);margin-bottom:.2rem}
+.cd-action-desc{font-size:.7rem;color:var(--text2);line-height:1.4}
